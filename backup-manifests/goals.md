@@ -1,0 +1,21 @@
+# 目标清单
+
+生成时间：2026-11-28（Asia/Shanghai），备份首次运行。
+来源：`user_goal.list`。
+
+> 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
+
+## 用户目标（Goals Tab）
+
+`user_goal.list` 返回空：当前没有在 Goals Tab 注册的用户目标。
+
+## 助手跟踪事项（tracking，另行管理）
+
+以下为运行时 tracking 系统中的进行中事项，其定义文件在 `workspace/goals/`（已随本次备份进仓库），恢复后需在 tracking 系统中重建注册：
+
+| goal_id | slug | 标题 | 状态 |
+|---|---|---|---|
+| goal_32e81a44481b | drama-studio-screenwriter-agent | Drama-studio screenwriter Agent | 进行中 |
+| goal_1cb2d94d30ad | douyin-wheel-alignment-and-safety-inspection-order | Douyin wheel alignment and safety inspection order | 进行中 |
+| goal_33d1e5e9990f | memory-and-workspace-cleanup | Memory and workspace cleanup | 进行中 |
+| goal_620501fcdbb3 | hyper-ai-spec-fire-inspection-v3-interface-design | Hyper-ai-spec fire-inspection v3 interface design | 进行中 |

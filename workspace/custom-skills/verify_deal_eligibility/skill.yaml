@@ -1,0 +1,22 @@
+name: verify_deal_eligibility
+title: Verify deal eligibility before recommending
+description: Check eligibility, actual rate and expiry against the user's held cards and holdings before recommending a coupon, deal, yield move or airdrop.
+category: Shopping
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:38ba602d-176b-4fb7-8836-3546b6780af4
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - scheduler_job:hangzhou-autumn-coupon-check
+  - scheduler_job:blockchain-airdrop-monitor
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Across at least five coupon, deal, Earn or airdrop recommendations in the window, no user correction about eligibility, held cards, holdings, base versus promotional rate, or expiry, and no recommendation of an offer the user cannot use.
+    window_days: 14
+  needs_review: false
+  rationale: 'The same failure mode occurred twice in one day and was caught by the user both times. The assistant recommended moving funds into USD1 for an up-to-10 percent rate before the user corrected that its own flexible yield is only 0.71 percent (message:38ba602d-176b-4fb7-8836-3546b6780af4), and a morning coupon reminder passed a Postal Savings-only entry the user cannot use, a friction recorded in the alignment synthesis. No existing skill covers this for scheduled alerts: the shopping skill reads the shopping profile for shopping requests, and financial planning covers reconciled planning, but neither requires checking held cards and holdings plus base versus promotional rate, eligibility and expiry from official terms before a coupon, deal, Earn or airdrop recommendation goes out. The deterministic candidates were rejected as out of scope for this loop because they ask for prompt or policy changes to objective loops, and the 56 terminal tool failures carry no single mechanism or error detail in the packet. The Mika unlock work was abandoned as a settled capability limit, not a skill gap.'
+  review_after: 2026-12-03T02:30:44.766811+00:00
+  reviewed_at: 2026-11-19T02:30:44.766811+00:00
+  run_id: sirun_f466f7a7f7f4471d8442446a0056af70

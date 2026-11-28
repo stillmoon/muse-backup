@@ -1,0 +1,24 @@
+name: dispatch_dsh_workers
+title: Dispatch dsh workers as the user's manager
+description: Dispatch dsh as a worker through ACP in a git worktree, or a fresh headless session as a fallback, with a complete brief up front when acting as the user's manager for a coding task.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-f8e63f0c
+  - message:assistant-msg-091bc3bc
+  - message:assistant-msg-534a2b04
+  - message:8d52bffa
+  - ~/workspace/winpc-ssh.md
+  - ~/AGENTS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, at least one long SSH or ACP dispatch uses an explicit timeout and the CLI heartbeat on both hops, a silent hang is told apart from a stuck worker by a probe plus out-of-band signals, and no timer polling watcher is created.
+    window_days: 30
+  needs_review: false
+  rationale: 'The dispatch skill covered the ACP worktree channel but said nothing about the transport failing silently, and that failure recurred with measured detail in this window: one SSH command hung 846 seconds with zero output while the same command reran in 4.9 seconds (message:assistant-msg-f8e63f0c), the OCI relay dropped idle TCP near 275 seconds until a CLI-passed ServerAliveInterval of 30 kept a 407 second session up (message:assistant-msg-091bc3bc), and a 17:29 ACP dispatch died the same way. The channel-versus-worker test (in-connection probe plus worktree files, process CPU, and session-record size and time) was worked out and endorsed by the user (message:assistant-msg-534a2b04, message:8d52bffa), and the timer-polling watcher that cost tokens per check was deleted by the user. The lesson now lives only in AGENTS.md and ~/workspace/winpc-ssh.md, so a future dispatch session loading this skill would not see it. Adding one liveness section to the managed dispatch skill puts the measured fix where the dispatch work happens. Other signals were checked and rejected: the 120 terminal tool failures carry only tool names and call ids with no error detail or single mechanism, the repeated-handoff-suppression candidates are objective-loop policy changes out of scope for this loop, the drama-studio harness and fire-inspection work is project-specific design material rather than a reusable Muse method, the provisional-proposal lesson is a single project-design correction with no managed skill it belongs to, and verify_deal_eligibility and verify_deployed_version remain inside their measurement windows with no new failure. Only 3 learned skills are active, below the 10-skill consolidation threshold, with no amendments for review and no recovered notes.'
+  review_after: 2026-12-26T02:27:13.185560+00:00
+  reviewed_at: 2026-11-26T02:27:13.185560+00:00
+  run_id: sirun_3def897d5377402f8fed56cd8bb6774b

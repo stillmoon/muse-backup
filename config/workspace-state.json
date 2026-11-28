@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "bootstrap_seeded_at": "2026-11-17T03:20:41Z",
+  "onboarding_completed_at": "2026-11-17T03:27:39Z",
+  "onboarding_presentation_locale": "en-US",
+  "onboarding_client_timezone": "Asia/Shanghai",
+  "onboarding_flow_active": false,
+  "onboarding_initial_message_enqueued_at": "2026-11-17T03:27:39Z",
+  "onboarding_chat_completed_at": "2026-11-17T03:27:39Z",
+  "new_user_chat_turn_count": 10,
+  "reset_epoch": 1,
+  "reset_at_ms": 1794885641000,
+  "two_factor_upsell": {
+    "outcome": "offered",
+    "settled_at": "2026-11-17T06:59:43Z"
+  }
+}

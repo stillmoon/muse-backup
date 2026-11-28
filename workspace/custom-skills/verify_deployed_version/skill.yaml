@@ -1,0 +1,20 @@
+name: verify_deployed_version
+title: Verify the deployed version before blaming inputs
+description: Check which deployed build, version or alias is actually invoked before diagnosing user inputs or source files as faulty.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-b73879bb-6046-41d2-bf51-cc0ba4615b29
+  - ~/MEMORY.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, at least one deployed-service fault diagnosis checks the invoked deployed version before blaming inputs, and no false diagnosis attributes a deployed-version fault to source files.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-11-21 the assistant wrongly diagnosed a shot-merge audio fault as segments 2 to 10 being silent and advised regenerating them (message:assistant-msg-b73879bb-6046-41d2-bf51-cc0ba4615b29), but all 10 segments were verified to have real AAC audio and the invoked FC function was a Jun 1 build that predates the audioSource feature entirely, while the Jul 15 build has full support. The old build silently ignored the unknown field and always used originVideo audio, so only the first 6 seconds were audible. A re-run on the latest version produced a correct 89.42s combined.mp4 with no silence of 1s or more. Skill search found no existing skill covering verification of the deployed version before blaming inputs, and the user repeatedly builds and deploys services, so this reusable check is worth saving as a skill. The Binance bonus activation correction was not proposed here because it extends verify_deal_eligibility, which is inside its measurement window until 2026-12-03. The 76 terminal tool failures in the packet carry only tool and call id with no error detail or single mechanism, and the deterministic candidates asking for prompt or policy changes to objective loops remain out of scope for this loop.
+  review_after: 2026-12-22T02:29:58.201798+00:00
+  reviewed_at: 2026-11-22T02:29:58.201798+00:00
+  run_id: sirun_991ace86aac64480923a7d347dc9d179
