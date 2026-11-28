@@ -8,8 +8,7 @@ schedule:
   timezone: Asia/Shanghai
   time: 03:00:00
 timeout_secs: 3600
-delivery:
-  - chat_id: 69629a3e-863a-4d15-802b-e7d556574f02
+delivery: []
 metadata:
   tags: [cron:exact-time]
   predicted_connector_permissions:
@@ -17,7 +16,6 @@ metadata:
     method: get_file_contents
   - connector: github
     method: list_commits
-  originating_chat_context_json: '{"chat_id":"69629a3e-863a-4d15-802b-e7d556574f02","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"2bacef819bb39eac"}'
   presentation_locale: zh-CN
 ---
 每日自动备份：把 Muse 配置和记忆提交到 GitHub 私有仓库 stillmoon/muse-backup（本地 git + Deploy Key）。按以下流程执行，跑完把结果发给 Moon；失败也要发消息告诉 Moon，不要静默跳过。
