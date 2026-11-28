@@ -14,3 +14,27 @@
   - `workspace/fire-candidates/`：当时不存在
   - `workspace/google-ai-offer/`：当时不存在
 - 备注：首次推送被 GitHub Push Protection 拦下（`.ssh/id_ed25519` 被识别为 SSH 私钥）；Moon 决定在 GitHub 放行（理由选“I's used in tests”），放行后重新推送成功。run-log.md 本身因需记录本次提交 SHA，另行提交一次。
+
+## 2026-11-29
+
+- 提交 SHA：`ec72a6a43187e894df72c9e6672d8f75d4bd2c75`
+- 提交信息：`Backup 2026-11-29: Muse config, memory, goals, manifests`
+- 文件数：201（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD` 的 SHA 一致；`git push` 正常（0f3bef1..ec72a6a）。本次提交 14 个文件，均为预期文本改动（MEMORY.md、memory/ 日报与 bank、4 份清单、备份任务定义文件、workspace/memory 对账文件）。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库）：
+  - `workspace/user/files/combined_0_zu0w.mp4`（>1MB 视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（>1MB 视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`（图片）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`（图片）
+  - `memory/bank/reflections.md`（1.2M，纯文本，已正常备份，不计入跳过）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - 备份任务定义文件本次有 4 行元数据变化（delivery 改为空、originating_chat_context_json 移除），任务正文未变，属运行时元数据调整，正常提交。
+  - `hooks.list` 与 `feed.prompt_get` 本次运行工具不可用，未能重新核对：Hook 清单沿用上次（2026-11-28 返回为空）的结论并已注明；`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `/tmp/muse-backup-excludes.txt` 已消失（/tmp 被清理），本次重建；另存持久副本于 `~/workspace/muse-backup-excludes.txt` 供以后各次使用。
+  - 首次提交时 git 报 Author identity unknown（checkout 里未配 user.name/email）；已按此前提交的身份设为本地配置 `Muse <muse@stillmoon.top>`，之后不再出现。
