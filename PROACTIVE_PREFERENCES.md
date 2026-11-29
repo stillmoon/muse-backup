@@ -9,6 +9,8 @@ _What you want to hear about without asking, what you never want brought up, and
 - dsh 实施进度：白天黑夜都主动推送进度；问决策只在白天（别太频繁，小的点尽量在设计阶段讨论好），晚上不因问问题打断实施推进——dsh 的问题留到早上再定，不要让它在晚上等着（2026-11-27，Moon 纠正，收回之前“实施过程不要打扰我”的说法）。
 ## Never tell me about
 
+- g1-acq-plus Pro 免费试用重试已暂停（2026-11-29，Moon 决定：先暂停，看样子拉闸了），换号、等冷却、走 iOS 等他再提再说。
+
 ## When
 
 _Messages may arrive from 06:30 to 21:30 local time. Timing preferences guide composition; delivery may wait for a quiet moment. 定时任务结果按任务排期，不受此时窗约束。_

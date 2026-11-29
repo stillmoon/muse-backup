@@ -1,6 +1,6 @@
 # Space 清单
 
-生成时间：2026-11-29（Asia/Shanghai）。
+生成时间：2026-11-30（Asia/Shanghai）。
 来源：`artifact.list`。
 
 > Space 是运行时托管的，清单只能用于核对和重建，不能原样恢复。

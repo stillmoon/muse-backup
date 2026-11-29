@@ -2,6 +2,7 @@
 id: muse-daily-backup
 title: 每日自动备份
 enabled: true
+owner: goal:muse-daily-backup-to-github
 mode: task
 schedule:
   kind: daily

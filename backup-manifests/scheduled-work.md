@@ -1,6 +1,6 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-11-29（Asia/Shanghai）。
+生成时间：2026-11-30（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
 ## 定时任务（cron）
@@ -34,10 +34,12 @@
 | feed-pulse-23 | daily@23:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-23__daily@23:00:00_user_current.md |
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
-| muse-daily-backup | daily@03:00:00 | 是 | 否 | — | workspace/cron.d/daily/muse-daily-backup__daily@03:00:00.md |
+| muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
+
+变化（相对 2026-11-29）：`muse-daily-backup` 的归属与定义文件路径变了——运行时把它挂到了目标 `goal:muse-daily-backup-to-github` 下，定义文件从 `workspace/cron.d/daily/` 移至 `workspace/goals/muse-daily-backup-to-github/crons/daily/`，旧路径的副本已随本次同步从仓库删除，新路径的定义文件已随 `workspace/goals/` 进仓库。
 
 ## Hook
 

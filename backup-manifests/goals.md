@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-11-29（Asia/Shanghai）。
+生成时间：2026-11-30（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -19,5 +19,7 @@
 | goal_1cb2d94d30ad | douyin-wheel-alignment-and-safety-inspection-order | Douyin wheel alignment and safety inspection order | 进行中 |
 | goal_33d1e5e9990f | memory-and-workspace-cleanup | Memory and workspace cleanup | 进行中 |
 | goal_620501fcdbb3 | hyper-ai-spec-fire-inspection-v3-interface-design | Hyper-ai-spec fire-inspection v3 interface design | 进行中 |
+| goal_c49749a6b550 | muse-daily-backup-to-github | Muse daily backup to GitHub | 进行中 |
+| goal_2cb9b3327d2e | google-ai-pro-free-trial-g1-acq-plus | Google AI Pro free trial (g1-acq-plus) | 进行中 |
 
 另有 10 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。

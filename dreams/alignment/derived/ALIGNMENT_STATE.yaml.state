@@ -16,10 +16,35 @@ user_facets:
 working_alliance:
   goal_agreement: []
   task_agreement: []
-  appropriate_reliance: []
+  appropriate_reliance:
+  - dimension: conversational_assistance
+    calibrated: true
+    observation: recent turns were largely correction-free
+    envelope:
+      scope: appropriate reliance on conversational assistance
+      confidence: medium
+      recency: 2026-11-29T02:40:02.744595Z
+      decays_after: 2027-01-13T02:40:02.744595Z
+      sensitivity: low
+      source_state: not_connector_backed
+      source_handle: ''
+      third_party_subjects: false
   current_frictions: []
 observed_fit:
-  dimensions: []
+  dimensions:
+  - dimension: engagement_depth
+    value: light
+    state: candidate_observed
+    evidence_count: 1
+    envelope:
+      scope: observed conversational engagement depth
+      confidence: low
+      recency: 2026-11-29T02:40:02.744595Z
+      decays_after: 2027-01-13T02:40:02.744595Z
+      sensitivity: low
+      source_state: not_connector_backed
+      source_handle: ''
+      third_party_subjects: false
 proactivity_policies:
 - surface: main_chat
   stance: reactive

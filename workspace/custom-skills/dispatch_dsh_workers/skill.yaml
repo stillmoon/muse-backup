@@ -5,20 +5,18 @@ category: Work and knowledge
 include_in_prompt: false
 skill_improvement:
   managed: true
-  status: active
+  status: retired
   evidence_handles:
-  - message:assistant-msg-f8e63f0c
-  - message:assistant-msg-091bc3bc
-  - message:assistant-msg-534a2b04
-  - message:8d52bffa
-  - ~/workspace/winpc-ssh.md
-  - ~/AGENTS.md
+  - ~/MEMORY.md
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - ~/workspace/custom-skills/dispatch_opencode_workers/SKILL.md
+  - sirun_3def897d5377402f8fed56cd8bb6774b
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the window, at least one long SSH or ACP dispatch uses an explicit timeout and the CLI heartbeat on both hops, a silent hang is told apart from a stuck worker by a probe plus out-of-band signals, and no timer polling watcher is created.
+    success_criterion: In the window, at least one worker dispatch runs through opencode, no dispatch runs through dsh or ACP, and no session loads dispatch_dsh_workers.
     window_days: 30
   needs_review: false
-  rationale: 'The dispatch skill covered the ACP worktree channel but said nothing about the transport failing silently, and that failure recurred with measured detail in this window: one SSH command hung 846 seconds with zero output while the same command reran in 4.9 seconds (message:assistant-msg-f8e63f0c), the OCI relay dropped idle TCP near 275 seconds until a CLI-passed ServerAliveInterval of 30 kept a 407 second session up (message:assistant-msg-091bc3bc), and a 17:29 ACP dispatch died the same way. The channel-versus-worker test (in-connection probe plus worktree files, process CPU, and session-record size and time) was worked out and endorsed by the user (message:assistant-msg-534a2b04, message:8d52bffa), and the timer-polling watcher that cost tokens per check was deleted by the user. The lesson now lives only in AGENTS.md and ~/workspace/winpc-ssh.md, so a future dispatch session loading this skill would not see it. Adding one liveness section to the managed dispatch skill puts the measured fix where the dispatch work happens. Other signals were checked and rejected: the 120 terminal tool failures carry only tool names and call ids with no error detail or single mechanism, the repeated-handoff-suppression candidates are objective-loop policy changes out of scope for this loop, the drama-studio harness and fire-inspection work is project-specific design material rather than a reusable Muse method, the provisional-proposal lesson is a single project-design correction with no managed skill it belongs to, and verify_deal_eligibility and verify_deployed_version remain inside their measurement windows with no new failure. Only 3 learned skills are active, below the 10-skill consolidation threshold, with no amendments for review and no recovered notes.'
-  review_after: 2026-12-26T02:27:13.185560+00:00
-  reviewed_at: 2026-11-26T02:27:13.185560+00:00
-  run_id: sirun_3def897d5377402f8fed56cd8bb6774b
+  rationale: 'Moon decided on 2026-11-28 that all later dispatch work uses opencode, not dsh (~/MEMORY.md: ''后面干活都用 opencode（不用 dsh）''), a decision the alignment synthesis also records as dispatch now being opencode only. The replacement guidance already exists and is discoverable: dispatch_opencode_workers is returned by skill search and documents the verified opencode v2.4.2 HTTP/SSE workflow, including the same SSH heartbeat and timeout lessons. No dsh dispatch appears in the window since that decision; the drama-studio work in the window ran through opencode. Keeping dispatch_dsh_workers active leaves the abandoned ACP channel discoverable, so a future session could dispatch through dsh against the user''s decision. Retiring it removes that channel while the file stays on disk and its SSH liveness lessons remain in dispatch_opencode_workers and ~/workspace/winpc-ssh.md. Other signals were checked and rejected: the g1 trial-checkout lesson (offer listed at $0 but refunded $0.00 eight seconds after subscribing twice) overlaps verify_deal_eligibility, which stays inside its measurement window until 2026-12-03, so it is deferred rather than layered on now; the diagnostics silent-failure notes and the latency-inference correction are project-specific with no managed skill they belong to; the 120 terminal tool failures carry only tool names and call ids with no single mechanism; and the repeated-handoff-suppression candidates are objective-loop policy changes out of scope for this loop.'
+  review_after: 2026-12-29T02:40:02.273475+00:00
+  reviewed_at: 2026-11-29T02:40:02.273475+00:00
+  run_id: sirun_915a462ff1c2452eaa3694beda44276d
