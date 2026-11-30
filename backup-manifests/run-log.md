@@ -62,3 +62,28 @@
   - `feed.prompt_get` 本次运行工具不可用（已加载 schema 但调用报 Unknown tool），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
   - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表已按 `tracking.list` 更新为 6 项进行中（含新目标 google-ai-pro-free-trial-g1-acq-plus 与本备份目标本身），已完成仍为 10 项。
   - 备份任务定义文件位置变化：`cron.list` 显示 `muse-daily-backup` 归属现为 `goal:muse-daily-backup-to-github`，定义文件在 `workspace/goals/muse-daily-backup-to-github/crons/daily/`；`workspace/cron.d/daily/` 已空，旧副本已从仓库删除。`~/workspace/cron.d/_archive/` 里有一份同名归档副本，未进仓库（非当前定义）。
+
+## 2026-12-01
+
+- 提交 SHA：`fe1f45fdd8a1e8b79f72585e626783e764b67f04`
+- 提交信息：`Backup 2026-12-01: Muse config, memory, goals, manifests`
+- 文件数：223（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD` 的 SHA 一致；`git push` 正常（5a7c8d9..fe1f45f）。本次提交 24 个文件，均为预期文本改动（MEMORY.md、config/recent-skills.json、memory/ 日报与 bank、people/groups 新页、3 份清单、online-dress-fitting 新目标目录、workspace/memory 对账文件、3 份 proactive 研究记录）。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库）：
+  - `workspace/user/files/combined_0_zu0w.mp4`（>1MB 视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（>1MB 视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`（图片）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`（图片）
+  - `memory/bank/reflections.md`（1.3M，纯文本，已正常备份，不计入跳过）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - `hooks.list` 本次运行工具不可用（本 agent 无 hooks 命名空间），未能重新核对；上次核对（2026-11-28）返回为空。
+  - `feed.prompt_get` 本次运行工具不可用（调用报 Unknown tool，与 11-29、11-30 相同），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表已按 `tracking.list` 更新为 7 项进行中（新增 `online-dress-fitting`，goal_3ffb07204de0），已完成仍为 10 项。
+  - `~/workspace/cron.d/daily/` 已空，备份任务定义文件仍在 `workspace/goals/muse-daily-backup-to-github/crons/daily/`（随 goals/ 进仓库），与 11-30 一致。
+  - `/tmp/muse-backup-excludes.txt` 已不存在（/tmp 被清理），本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
