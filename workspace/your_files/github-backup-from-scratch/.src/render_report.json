@@ -1,0 +1,393 @@
+{
+  "ok": true,
+  "pdf": "/home/hatch/workspace/your_files/github-backup-from-scratch/github-backup-from-scratch.pdf",
+  "pages": 0,
+  "pngs": [],
+  "fonts": {
+    "missing": [],
+    "unused": [],
+    "used": [
+      "Noto Sans CJK SC",
+      "Liberation Mono"
+    ],
+    "expected": [
+      "Noto Sans CJK SC:400",
+      "Noto Sans CJK SC:700",
+      "Liberation Mono:400"
+    ]
+  },
+  "overflow": [],
+  "text_floor": [
+    {
+      "index": 0,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 10,
+          "chars": 344,
+          "max_node_chars": 68,
+          "sample": "给 Muse 执行 · 用户尽量不操作"
+        },
+        {
+          "pt": 10.5,
+          "chars": 182,
+          "max_node_chars": 103,
+          "sample": "Muse 先读这一段："
+        },
+        {
+          "pt": 11.5,
+          "chars": 9,
+          "max_node_chars": 9,
+          "sample": "分工总表：谁做什么"
+        },
+        {
+          "pt": 12,
+          "chars": 129,
+          "max_node_chars": 129,
+          "sample": "这份文档的读者是 Muse，不是用户。用户把全文发给自己的 Muse 后，Mus"
+        },
+        {
+          "pt": 26,
+          "chars": 14,
+          "max_node_chars": 14,
+          "sample": "从零搭建 GitHub 每日备份"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 9,
+          "chars": 54,
+          "max_node_chars": 27,
+          "sample": "阶段 0 · 只问一次"
+        },
+        {
+          "pt": 10.5,
+          "chars": 656,
+          "max_node_chars": 81,
+          "sample": "开工前，Muse 把下面 5 项放在同一条消息里问完，不要挤牙膏式逐项追问。用户"
+        },
+        {
+          "pt": 15,
+          "chars": 41,
+          "max_node_chars": 22,
+          "sample": "Muse 先一次性问清 5 件事，其余自己定"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 9,
+          "chars": 63,
+          "max_node_chars": 34,
+          "sample": "阶段 2 · 用户扫一次码"
+        },
+        {
+          "pt": 10.5,
+          "chars": 543,
+          "max_node_chars": 72,
+          "sample": "备份仓库装着用户最重要的文件，账号必须开双重验证（2FA），这一步不许跳过，也不"
+        },
+        {
+          "pt": 15,
+          "chars": 22,
+          "max_node_chars": 12,
+          "sample": "Muse 引导开启双重验证"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 8.8,
+          "chars": 306,
+          "max_node_chars": 119,
+          "sample": "git --version"
+        },
+        {
+          "pt": 9,
+          "chars": 129,
+          "max_node_chars": 23,
+          "sample": "阶段 4 · Muse 代办"
+        },
+        {
+          "pt": 9.5,
+          "chars": 37,
+          "max_node_chars": 28,
+          "sample": "姓名用用户名即可，邮箱必须与注册邮箱一致。配完 Muse 用"
+        },
+        {
+          "pt": 10.5,
+          "chars": 451,
+          "max_node_chars": 82,
+          "sample": "以下命令全部由 Muse 在终端执行并核对输出，用户不打开终端。先查再装，已装好"
+        },
+        {
+          "pt": 15,
+          "chars": 39,
+          "max_node_chars": 23,
+          "sample": "Muse 检查并配置本地 Git 环境"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 8.8,
+          "chars": 199,
+          "max_node_chars": 69,
+          "sample": "mkdir -p ~/my-backup\ncd ~/my-backup"
+        },
+        {
+          "pt": 9,
+          "chars": 10,
+          "max_node_chars": 10,
+          "sample": "阶段 6 · Muse 代办"
+        },
+        {
+          "pt": 10.5,
+          "chars": 239,
+          "max_node_chars": 64,
+          "sample": "Muse 新建专用备份目录，不要直接把用户正在用的大目录整个设成仓库。"
+        },
+        {
+          "pt": 11.5,
+          "chars": 31,
+          "max_node_chars": 19,
+          "sample": "先写 .gitignore，再放任何文件"
+        },
+        {
+          "pt": 15,
+          "chars": 24,
+          "max_node_chars": 24,
+          "sample": "Muse 准备备份目录：先写排除清单，再同步白名单"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 8.8,
+          "chars": 164,
+          "max_node_chars": 89,
+          "sample": "cd ~/my-backup\ngit init\ngit remote add o"
+        },
+        {
+          "pt": 9,
+          "chars": 69,
+          "max_node_chars": 10,
+          "sample": "阶段 7 · Muse 代办"
+        },
+        {
+          "pt": 10.5,
+          "chars": 510,
+          "max_node_chars": 94,
+          "sample": "里的每个文件都在白名单范围内，没有不认识的文件。"
+        },
+        {
+          "pt": 11.5,
+          "chars": 19,
+          "max_node_chars": 19,
+          "sample": "Muse 自检清单（逐项过，过了才提交）"
+        },
+        {
+          "pt": 15,
+          "chars": 41,
+          "max_node_chars": 21,
+          "sample": "Muse 完成首次推送，推送前自检不通过就停"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 8.8,
+          "chars": 60,
+          "max_node_chars": 60,
+          "sample": "cd /tmp\ngit clone git@github.com:<用户名>/m"
+        },
+        {
+          "pt": 9,
+          "chars": 10,
+          "max_node_chars": 10,
+          "sample": "阶段 9 · Muse 代办"
+        },
+        {
+          "pt": 10,
+          "chars": 142,
+          "max_node_chars": 30,
+          "sample": "报告项"
+        },
+        {
+          "pt": 10.5,
+          "chars": 287,
+          "max_node_chars": 89,
+          "sample": "没验证过恢复的备份等于没备份。搭建当天，Muse 自己在临时目录完整恢复一次，用"
+        },
+        {
+          "pt": 11.5,
+          "chars": 18,
+          "max_node_chars": 18,
+          "sample": "最终报告只写这些（Muse 照此交付）"
+        },
+        {
+          "pt": 15,
+          "chars": 20,
+          "max_node_chars": 20,
+          "sample": "Muse 做恢复演练，再向用户交付一页报告"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 10,
+          "chars": 533,
+          "max_node_chars": 100,
+          "sample": "现象"
+        },
+        {
+          "pt": 10.5,
+          "chars": 128,
+          "max_node_chars": 63,
+          "sample": "出问题时 Muse 按下表顺序自查自修并复验。不要第一时间把报错丢给用户，更不要"
+        },
+        {
+          "pt": 15,
+          "chars": 23,
+          "max_node_chars": 23,
+          "sample": "Muse 故障自处理手册：先自修，修不了再找用户"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 20,
+          "max_node_chars": 19,
+          "sample": "给 Muse 的指令 · GitHub 从零备份"
+        },
+        {
+          "pt": 9.5,
+          "chars": 51,
+          "max_node_chars": 51,
+          "sample": "以上合计大约 5 分钟，其余全部由 Muse 完成。之后每天自动备份，用户每周瞄"
+        },
+        {
+          "pt": 10.5,
+          "chars": 615,
+          "max_node_chars": 52,
+          "sample": "不在聊天里向用户索要密码或验证码；密码只走 Secure Vault 采集页，邮"
+        },
+        {
+          "pt": 15,
+          "chars": 53,
+          "max_node_chars": 20,
+          "sample": "安全红线：对 Muse 的硬约束"
+        }
+      ]
+    }
+  ],
+  "image_resolution": [
+    {
+      "index": 0,
+      "images": []
+    },
+    {
+      "index": 1,
+      "images": []
+    },
+    {
+      "index": 2,
+      "images": []
+    },
+    {
+      "index": 3,
+      "images": []
+    },
+    {
+      "index": 4,
+      "images": []
+    },
+    {
+      "index": 5,
+      "images": []
+    },
+    {
+      "index": 6,
+      "images": []
+    },
+    {
+      "index": 7,
+      "images": []
+    },
+    {
+      "index": 8,
+      "images": []
+    }
+  ],
+  "geometry": {
+    "failures": [],
+    "advisories": []
+  },
+  "gate_failures": [],
+  "advisories": []
+}

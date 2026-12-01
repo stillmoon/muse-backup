@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给 Muse 的指令：从零搭建 GitHub 每日备份</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { margin: 0; font-family: 'Noto Sans CJK SC', 'Liberation Sans', 'Noto Sans', sans-serif; color: #1c2733; font-size: 10.5pt; line-height: 1.65; }
+.page { min-height: 297mm; padding: 17mm 18mm 16mm 18mm; position: relative; }
+.page + .page { page-break-before: always; }
+h1 { font-size: 26pt; line-height: 1.25; margin: 0 0 6mm 0; color: #102a43; letter-spacing: .2px; }
+h2 { font-size: 15pt; line-height: 1.35; margin: 0 0 4mm 0; color: #102a43; border-bottom: 2px solid #0f766e; padding-bottom: 2mm; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm 0; color: #0b5563; }
+p { margin: 0 0 3mm 0; }
+ul, ol { margin: 1mm 0 3.5mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; }
+.small { font-size: 9.5pt; color: #52606d; }
+.lead { font-size: 12pt; color: #334e68; line-height: 1.7; }
+.kicker { font-size: 10pt; font-weight: 700; color: #0f766e; letter-spacing: 2px; margin-bottom: 4mm; }
+.meta { margin-top: 8mm; font-size: 10pt; color: #52606d; line-height: 1.9; }
+.callout { background: #eef7f5; border-left: 4px solid #0f766e; padding: 3.5mm 4.5mm; margin: 4mm 0; break-inside: avoid; }
+.warn { background: #fdf3e7; border-left: 4px solid #d97706; padding: 3.5mm 4.5mm; margin: 4mm 0; break-inside: avoid; }
+.userbox { background: #eff4fb; border-left: 4px solid #2563eb; padding: 3.5mm 4.5mm; margin: 4mm 0; break-inside: avoid; }
+.callout p, .warn p, .userbox p { margin: 0; }
+code { font-family: 'Liberation Mono', monospace; font-size: 9pt; background: #eef2f5; padding: 0 1mm; border-radius: 2px; }
+pre { font-family: 'Liberation Mono', monospace; font-size: 8.8pt; line-height: 1.55; background: #102a43; color: #e6f0f2; padding: 4mm 4.5mm; border-radius: 3px; margin: 2mm 0 4mm 0; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+pre .c { color: #8fb8ad; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm 0; font-size: 10pt; break-inside: avoid; }
+th { text-align: left; background: #eef2f5; color: #102a43; padding: 2.2mm 3mm; border-bottom: 2px solid #bcccdc; }
+td { padding: 2.2mm 3mm; border-bottom: 1px solid #d9e2ec; vertical-align: top; }
+.step { display: inline-block; background: #0f766e; color: #fff; font-weight: 700; font-size: 9pt; padding: .6mm 2.6mm; border-radius: 99px; margin-bottom: 2.5mm; }
+.footer { position: absolute; bottom: 10mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #829ab1; border-top: 1px solid #d9e2ec; padding-top: 2mm; }
+section { break-inside: avoid; display: flow-root; }
+.check li { margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="kicker">给 Muse 执行 · 用户尽量不操作</div>
+<h1>从零搭建 GitHub 每日备份</h1>
+<p class="lead">这份文档的读者是 Muse，不是用户。用户把全文发给自己的 Muse 后，Muse 按本文从零执行到底：创建 GitHub 账号、建私有仓库、配密钥、完成首次推送、设好每日自动备份并做一次恢复演练。用户只在少数无法代办的节点出手，其余不用敲命令、不用点菜单、不用守着等。</p>
+<div class="callout"><p><strong>Muse 先读这一段：</strong>接了这份活就做到底。能自己查、自己试、自己验证的，不要转手让用户做；没验证过不要说已完成；卡住先按故障自处理手册排查，确实需要用户决定或出手时，一次说清要什么、为什么。全文命令由你执行，用户不需要打开终端。</p></div>
+<h3>分工总表：谁做什么</h3>
+<table>
+<tr><th style="width:50%">Muse 全部代办</th><th>只有用户能做（全文仅这 5 件）</th></tr>
+<tr><td>打开注册页填表、从邮箱取验证码完成验证</td><td>1. 定一个 GitHub 用户名</td></tr>
+<tr><td>建 Private 仓库、装查 Git、配身份</td><td>2. 在 Secure Vault 页面里设置账号密码</td></tr>
+<tr><td>生成 SSH 密钥、登记 Deploy Key、测连通</td><td>3. 人机验证过不去时点一下</td></tr>
+<tr><td>建备份目录、写排除清单、同步白名单文件</td><td>4. 确认接受 GitHub 服务条款</td></tr>
+<tr><td>首次推送、自检、建每日定时、恢复演练</td><td>5. 用自己手机扫码绑定双重验证</td></tr>
+</table>
+<p>除这 5 件外，任何一步想让用户动手之前，Muse 先自问：这件事我用浏览器、终端或已连接的邮箱能不能自己做？能，就自己做，不要把教程推给用户。</p>
+<div class="meta">执行路线：阶段 0 一次问清最少信息 · 阶段 1-3 建号建仓 · 阶段 4-5 本地接入 · 阶段 6-7 首次备份 · 阶段 8 每日自动化 · 阶段 9 恢复演练与交付报告<br>选 GitHub 不选 zip 网盘的原因不变：有版本历史、每天只传改动、恢复一条命令拉回；zip 只有最后一版且每次全量重传。</div>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>1</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 0 · 只问一次</span>
+<h2>Muse 先一次性问清 5 件事，其余自己定</h2>
+<p>开工前，Muse 把下面 5 项放在同一条消息里问完，不要挤牙膏式逐项追问。用户答完后，后续默认项 Muse 自己决定，不再打扰。</p>
+<ol>
+<li><strong>用户名：</strong>用户想用的 GitHub 用户名。被占用时 Muse 自己试加数字或连字符的变体，选好后在报告里告知，不反复问。</li>
+<li><strong>邮箱：</strong>注册用邮箱，最好是已在 Muse 里连接好的 Gmail，这样验证码 Muse 能自己取。</li>
+<li><strong>仓库名：</strong>用户不指定就用 <code>my-backup</code>，不用问。</li>
+<li><strong>备份范围：</strong>请用户用一句话说要备哪些文件夹（如文档、笔记、某个项目目录）。说不清时 Muse 先列出本机常见的重要目录供其勾选确认，不要让用户自己整理路径清单。</li>
+<li><strong>备份时间：</strong>不指定就定每天凌晨 3:00，不用问。</li>
+</ol>
+<div class="callout"><p><strong>默认决定（Muse 直接采用，不询问）：</strong>套餐选 Free；仓库选 Private 且建空仓库；密钥用单仓库 Deploy Key；分支用 main；提交信息格式 <code>Backup YYYY-MM-DD: auto backup</code>；单文件超过 50 MB 默认不备并写入报告。</p></div>
+<span class="step">阶段 1 · Muse 代办</span>
+<h2>Muse 创建 GitHub 账号，用户只设定密码</h2>
+<ol>
+<li>Muse 用浏览器打开 github.com 注册页，填入邮箱和已定的用户名。</li>
+<li>密码环节停下：发起 Secure Vault 采集页，请用户在该页面里设置密码。密码不经过聊天，Muse 不记录、不复述、不写进任何文件。</li>
+<li>人机验证：Muse 先自行完成；确实过不去时才请用户点一下，并说明只差这一步。</li>
+<li>服务条款：请用户本人确认接受，Muse 不代点同意。</li>
+<li>邮箱验证：Muse 优先从已连接的 Gmail 里找到刚到的验证码邮件，自己填入完成验证；邮箱没连接时，才请用户把验证码以受保护方式提供，不要让用户截图或转发整封邮件。</li>
+<li>套餐选 Free。注册完成后 Muse 回读账号主页，确认用户名和邮箱无误，再进入下一阶段。</li>
+</ol>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>2</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 2 · 用户扫一次码</span>
+<h2>Muse 引导开启双重验证</h2>
+<p>备份仓库装着用户最重要的文件，账号必须开双重验证（2FA），这一步不许跳过，也不许以麻烦为由省略。</p>
+<ol>
+<li>Muse 在浏览器里打开 Settings - Password and authentication，点到显示二维码的那一步再停下。</li>
+<li>请用户用手机上的验证器 App 扫码，并在 App 里把生成的 6 位码报回或在页面提示时输入。这是全文第二次、也是最后一次需要用户看手机。</li>
+<li>绑定成功后页面会给出一组恢复码。Muse 只提醒用户把恢复码存进自己的密码管理器并另留一份离线副本；Muse 本人不保存、不截图、不写入记忆和文件。</li>
+<li>Muse 顺手确认主邮箱已验证状态，回读设置页确认 2FA 显示为已开启，才算本阶段完成。</li>
+</ol>
+<span class="step">阶段 3 · Muse 代办</span>
+<h2>Muse 创建私有仓库</h2>
+<ol>
+<li>Muse 在已登录的浏览器里新建仓库：名称用阶段 0 定好的名字（默认 <code>my-backup</code>）。</li>
+<li>可见性必须选 <strong>Private</strong>。建完后 Muse 重新打开仓库设置页回读确认，页面显示 Private 才继续；显示 Public 立即改回并在报告里说明。</li>
+<li>README、.gitignore、license 全部不勾，建完全空的仓库，避免首次推送冲突。</li>
+<li>Muse 记下 SSH 仓库地址 <code>git@github.com:&lt;用户名&gt;/my-backup.git</code> 供后续阶段使用。这个地址只出现在 Muse 的工作过程和最终报告里，不需要用户抄写。</li>
+</ol>
+<div class="warn"><p><strong>对 Muse 的硬要求：</strong>仓库可见性是这套备份的命门。不要凭创建时的选择记忆下结论，必须以回读到的设置为准。</p></div>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>3</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 4 · Muse 代办</span>
+<h2>Muse 检查并配置本地 Git 环境</h2>
+<p>以下命令全部由 Muse 在终端执行并核对输出，用户不打开终端。先查再装，已装好就不要重装。</p>
+<pre>git --version</pre>
+<ul>
+<li>没有 Git 时 Muse 按系统自行安装：Windows 用官方安装包默认安装后在 Git Bash 中操作；macOS 用 <code>xcode-select --install</code> 或 <code>brew install git</code>；Linux 用系统包管理器。</li>
+<li>安装需要管理员授权弹窗时，才请用户点一次确认，其余 Muse 自己完成。</li>
+</ul>
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</pre>
+<p class="small">姓名用用户名即可，邮箱必须与注册邮箱一致。配完 Muse 用 <code>git config --global --list</code> 回读确认三项都在。</p>
+<span class="step">阶段 5 · Muse 代办</span>
+<h2>Muse 生成 SSH 密钥并登记 Deploy Key</h2>
+<p>备份只需要这一台机器能推这一个仓库，所以用 Deploy Key：权限只限单个仓库，比账号级密钥更小、更安全。每台机器一把独立密钥。</p>
+<pre>ssh-keygen -t ed25519 -C "you@example.com" -f ~/.ssh/id_ed25519_backup</pre>
+<ol>
+<li>Muse 生成密钥对。私钥 <code>id_ed25519_backup</code> 只留本机，永远不上传、不发给任何人、不写进备份内容。</li>
+<li>Muse 读取公钥 <code>id_ed25519_backup.pub</code>，在浏览器里打开仓库 Settings - Deploy keys - Add deploy key：Title 写这台机器的名字，粘贴公钥，勾选 <strong>Allow write access</strong>，保存后回读列表确认存在。</li>
+<li>Muse 写入 <code>~/.ssh/config</code> 指定这把钥匙，并自己测试：</li>
+</ol>
+<pre>Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_backup
+  IdentitiesOnly yes
+
+ssh -T git@github.com</pre>
+<p>看到 successfully authenticated 才算通过。若 22 端口被网络封锁，Muse 按故障自处理手册改走 443 端口自修，不要把报错原文甩给用户让其自己查。</p>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>4</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 6 · Muse 代办</span>
+<h2>Muse 准备备份目录：先写排除清单，再同步白名单</h2>
+<p>Muse 新建专用备份目录，不要直接把用户正在用的大目录整个设成仓库。</p>
+<pre>mkdir -p ~/my-backup
+cd ~/my-backup</pre>
+<h3>先写 .gitignore，再放任何文件</h3>
+<pre><span class="c"># 密钥与凭证 - 永远排除</span>
+.env
+*.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*
+*secret*
+.aws/
+.gnupg/
+
+<span class="c"># 缓存、依赖与临时文件</span>
+node_modules/
+.cache/
+tmp/
+*.log
+*.tmp
+.DS_Store
+
+<span class="c"># 大文件与二进制（按需增减）</span>
+*.zip
+*.mp4
+*.mov
+*.iso</pre>
+<h3>按白名单同步，不整盘搬运</h3>
+<ul>
+<li>Muse 只把阶段 0 确认过的文件夹同步进备份目录，保持相对路径。白名单之外的文件一律不碰。</li>
+<li>拿不准某个文件是否含密码或 token 时，Muse 默认不备，把文件名列进最终报告让用户事后决定，不要先传上去再说。</li>
+<li>单个文件超过 50 MB 默认跳过并记入报告；GitHub 单文件上限 100 MB，照片和视频原片请在报告里建议用户另用网盘或移动硬盘备。</li>
+<li>浏览器数据、聊天记录全文、各类凭证目录不在白名单候选里，Muse 不要主动提议加入。</li>
+</ul>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>5</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 7 · Muse 代办</span>
+<h2>Muse 完成首次推送，推送前自检不通过就停</h2>
+<pre>cd ~/my-backup
+git init
+git remote add origin git@github.com:&lt;用户名&gt;/my-backup.git
+git add -A
+git status</pre>
+<h3>Muse 自检清单（逐项过，过了才提交）</h3>
+<ul class="check">
+<li><code>git status</code> 里的每个文件都在白名单范围内，没有不认识的文件。</li>
+<li>没有任何文件名命中密钥、凭证、token、secret 等字样，没有 <code>.env</code>、私钥或浏览器数据。</li>
+<li>没有超过 50 MB 的文件。</li>
+<li><code>.gitignore</code> 本身在清单里，且阶段 5 生成的私钥不在清单里。</li>
+</ul>
+<div class="warn"><p><strong>自检不过怎么办：</strong>Muse 自己把问题文件移出或补进 <code>.gitignore</code>，重新 <code>git add -A</code> 再检。只有某个文件去留需要用户判断时，才把这一个文件单独拎出来问，不要把整份清单丢给用户核对。推上去再删，历史里还会留着，所以推送前宁可多检一轮。</p></div>
+<p>自检通过后 Muse 提交并推送，再打开仓库页面回读确认文件都在：</p>
+<pre>git commit -m "Backup YYYY-MM-DD: first backup"
+git branch -M main
+git push -u origin main</pre>
+<p>日期用当天日期。推送后 Muse 用 <code>git log -1</code> 和远程仓库页双向核对最新提交一致，才算首次备份完成。</p>
+<span class="step">阶段 8 · Muse 代办</span>
+<h2>Muse 建好每日自动备份，并当场试跑一次</h2>
+<ol>
+<li>Muse 写好备份脚本：进入备份目录，无改动不提交，有改动按日期格式提交并推送，结果写入日志文件。</li>
+<li>Muse 优先用自己的定时任务能力建每日任务（默认凌晨 3:00，阶段 0 指定了则按其指定）；不支持时退用操作系统定时器（cron 或 Windows 任务计划程序），由 Muse 创建并回读确认已启用。</li>
+<li>建完立刻手动试跑一次，核对三项：仓库出现新的自动提交、本地与远程提交一致、日志无报错。全过才算自动化成立。</li>
+<li>报告里写清任务名称、每天几点跑、日志在哪。之后失败必须主动告诉用户，不许静默跳过。</li>
+</ol>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>6</span></div>
+</div>
+<div class="page">
+<span class="step">阶段 9 · Muse 代办</span>
+<h2>Muse 做恢复演练，再向用户交付一页报告</h2>
+<p>没验证过恢复的备份等于没备份。搭建当天，Muse 自己在临时目录完整恢复一次，用户不用参与。</p>
+<pre>cd /tmp
+git clone git@github.com:&lt;用户名&gt;/my-backup.git restore-test</pre>
+<ol>
+<li>Muse 核对 restore-test：白名单文件是否齐全、随机抽几个文件内容是否完整、有没有混进不该有的东西。</li>
+<li>核对无误后删掉 restore-test，并在定时任务里带上每季度重复一次演练的要求。</li>
+<li>换新电脑恢复的方法也写进报告：新电脑上先由 Muse 重做阶段 5（生成新密钥、登记新 Deploy Key），再 clone。私钥不在备份里这件事，报告里要提前讲明，免得用户换电脑那天慌。</li>
+</ol>
+<h3>最终报告只写这些（Muse 照此交付）</h3>
+<table>
+<tr><th style="width:30%">报告项</th><th>写什么</th></tr>
+<tr><td>仓库</td><td>仓库链接、可见性已回读确认为 Private、首次提交日期</td></tr>
+<tr><td>自动备份</td><td>每天几点跑、试跑结果、日志位置</td></tr>
+<tr><td>备份范围</td><td>实际备了哪些文件夹；跳过的大文件和拿不准的文件清单</td></tr>
+<tr><td>用户已做的事</td><td>一句话复述那 5 件，确认没有遗留待办</td></tr>
+<tr><td>以后怎么查</td><td>打开仓库页看最后提交日期即可；超过三天没新提交就告诉 Muse</td></tr>
+</table>
+<p>报告里不出现密码、验证码、私钥内容和恢复码。账号密码只存在于用户自己的密码管理器和 Secure Vault 流程里。</p>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>7</span></div>
+</div>
+<div class="page">
+<h2>Muse 故障自处理手册：先自修，修不了再找用户</h2>
+<p>出问题时 Muse 按下表顺序自查自修并复验。不要第一时间把报错丢给用户，更不要让用户自己搜。下表最后一列才是找用户的条件。</p>
+<table>
+<tr><th style="width:24%">现象</th><th style="width:48%">Muse 自己这样处理</th><th>何时找用户</th></tr>
+<tr><td>ssh 连不上或超时</td><td>先确认能打开 github.com；再把 SSH 改走 443 端口（HostName 改 ssh.github.com 并加 Port 443，经代理环境按实际代理走）；再查 config 里 IdentityFile 路径。</td><td>网络本身断开且恢复不了时</td></tr>
+<tr><td>Permission denied (publickey)</td><td>回读仓库 Deploy keys 列表确认公钥在且勾了 Allow write access；确认本地用的是同一把私钥；必要时重新登记。</td><td>仓库所有权不在该账号名下时</td></tr>
+<tr><td>push 被拒，提示先 pull</td><td>先 git status 和 git log 看本地状态，确认上次 push 是否已成功，避免重复推；远程有新提交先 git pull --rebase 再推。</td><td>出现内容冲突、需要决定保留哪一版时</td></tr>
+<tr><td>文件太大被拒</td><td>把大文件移出并补进 .gitignore；已进历史的，停下来说明影响并给出重建仓库或清理历史两个选项。</td><td>需要决定删仓库重建时</td></tr>
+<tr><td>自动备份没跑</td><td>先手动触发脚本看日志报错；脚本无错再查定时任务是否启用、触发时间是否正确、机器当时是否开机。</td><td>需要改备份时间或范围时</td></tr>
+<tr><td>疑似密钥已误传</td><td>立即停推；提醒用户作废并更换那个密钥或 token（只删文件不够）；再从历史中清除或删仓库重建。</td><td>立刻找用户配合更换凭证</td></tr>
+</table>
+<div class="warn"><p><strong>通用纪律：</strong>推送失败先查状态再动手，不重复硬推，不强推覆盖远程。每次修复后都要重新验证到成功，再向用户报结论和证据，不要只报“我处理了”。</p></div>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>8</span></div>
+</div>
+<div class="page">
+<h2>安全红线：对 Muse 的硬约束</h2>
+<ul class="check">
+<li>不在聊天里向用户索要密码或验证码；密码只走 Secure Vault 采集页，邮箱验证码优先从已连接邮箱读取。</li>
+<li>密码、私钥、token、恢复码不写进任何文件、脚本、提交信息和长期记忆；报告里也不出现。</li>
+<li>仓库永远保持 Private；每次涉及仓库设置的操作后都要回读确认可见性。</li>
+<li>每台机器一把独立 Deploy Key；机器退役时 Muse 提醒并协助删掉对应公钥。</li>
+<li>推送前自检不过就停推；疑似误传凭证时第一动作是作废更换，不是删文件了事。</li>
+<li>需要用户出手时一次说清：要做什么、在哪个页面、做完什么样算好。不要分多次挤。</li>
+<li>没跑过、没回读过、没核对过的，不许写“已完成”“已确认”。</li>
+</ul>
+<h2>附录一：用户唯一需要做的事（一页看完）</h2>
+<ol>
+<li>回答 Muse 开头一次问清的 5 件事（用户名、邮箱、仓库名可默认、备哪些文件夹、备份时间可默认）。</li>
+<li>在 Secure Vault 页面里设置 GitHub 密码。</li>
+<li>人机验证过不去时，按 Muse 的提示点一下。</li>
+<li>确认接受 GitHub 服务条款。</li>
+<li>用手机验证器 App 扫一次双重验证的二维码，并把恢复码存进自己的密码管理器。</li>
+</ol>
+<p class="small">以上合计大约 5 分钟，其余全部由 Muse 完成。之后每天自动备份，用户每周瞄一眼仓库页的最后提交日期即可。</p>
+<h2>附录二：Muse 完成标准（全过才可交付）</h2>
+<ul class="check">
+<li>账号可登录，2FA 已开启并回读确认，主邮箱已验证。</li>
+<li>仓库为 Private 并回读确认，Deploy Key 已登记且 ssh -T 认证成功。</li>
+<li>首次推送完成，本地与远程最新提交一致，仓库页能看到文件。</li>
+<li>推送前自检记录干净：无密钥、无超限大文件、无白名单外文件。</li>
+<li>每日任务已启用并试跑成功，日志无报错。</li>
+<li>恢复演练已完成：clone 下来的文件齐全、内容抽查无误。</li>
+<li>最终报告已交付，且不含任何密码、验证码、私钥和恢复码。</li>
+</ul>
+<div class="footer"><span>给 Muse 的指令 · GitHub 从零备份</span><span>9</span></div>
+</div>
+</body>
+</html>
