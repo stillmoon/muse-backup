@@ -87,3 +87,28 @@
   - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表已按 `tracking.list` 更新为 7 项进行中（新增 `online-dress-fitting`，goal_3ffb07204de0），已完成仍为 10 项。
   - `~/workspace/cron.d/daily/` 已空，备份任务定义文件仍在 `workspace/goals/muse-daily-backup-to-github/crons/daily/`（随 goals/ 进仓库），与 11-30 一致。
   - `/tmp/muse-backup-excludes.txt` 已不存在（/tmp 被清理），本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
+
+## 2026-12-02
+
+- 提交 SHA：`425ab42a965129b7191b6bcbb4aeb3f0fa0447c4`
+- 提交信息：`Backup 2026-12-02: Muse config, memory, goals, manifests`
+- 文件数：238（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD` 的 SHA 一致；`git push` 正常（da5b186..425ab42）。本次提交 32 个文件，均为预期文本改动（MEMORY.md、config、dreams/alignment、memory/ 日报与 bank、goals.md 等 4 份清单、openkodo 新目标目录、workspace/memory 对账文件、github-backup-from-scratch 源文件、3 份 proactive 研究记录）。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库）：
+  - `workspace/user/files/combined_0_zu0w.mp4`（16M 视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（16M 视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`（图片）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`（图片）
+  - `memory/bank/reflections.md`（1.3M，纯文本，已正常备份，不计入跳过）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - `hooks.list` 本次运行工具不可用（本 agent 无 hooks 命名空间），未能重新核对；上次核对（2026-11-28）返回为空。
+  - `feed.prompt_get` 本次运行工具不可用（调用报 Unknown tool，与 11-29、11-30、12-01 相同），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表已按 `tracking.list` 更新为 6 项进行中（`online-dress-fitting` 已完成）、已完成 12 项（新增 `openkodo-go-refund-and-auto-renewal-cancellation`，2026-12-01 完成）。
+  - `~/workspace/cron.d/daily/` 已空，备份任务定义文件仍在 `workspace/goals/muse-daily-backup-to-github/crons/daily/`（随 goals/ 进仓库），与 12-01 一致。
+  - `/tmp/muse-backup-excludes.txt` 不存在（/tmp 被清理），本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
