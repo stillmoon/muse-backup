@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-12-02（Asia/Shanghai）。
+生成时间：2026-12-03（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -21,5 +21,6 @@
 | goal_620501fcdbb3 | hyper-ai-spec-fire-inspection-v3-interface-design | Hyper-ai-spec fire-inspection v3 interface design | 进行中 |
 | goal_c49749a6b550 | muse-daily-backup-to-github | Muse daily backup to GitHub | 进行中 |
 | goal_2cb9b3327d2e | google-ai-pro-free-trial-g1-acq-plus | Google AI Pro free trial (g1-acq-plus) | 进行中 |
+| goal_443a27705c8a | openclash-upgrade | OpenClash upgrade | 进行中 |
 
-另有 12 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-01 的变化：`online-dress-fitting`（goal_3ffb07204de0，2026-11-30 11:30 线上选婚纱）已完成；新增已完成事项 `openkodo-go-refund-and-auto-renewal-cancellation`（goal_bcbda0ba5eb9，2026-12-01 完成，退款 ¥71.28 已到账）；进行中 6 项，已完成 12 项。
+另有 13 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-02 的变化：新增进行中事项 `openclash-upgrade`（goal_443a27705c8a，2026-12-02 创建，OpenClash 升级待办）；新增已完成事项 `iphone-apple-watch`（goal_03471bde939a，2026-12-02 完成，该换机跟进已结束）；进行中 7 项，已完成 13 项。

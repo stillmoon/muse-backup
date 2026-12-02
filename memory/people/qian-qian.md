@@ -1,9 +1,9 @@
 ---
 display_name: "倩倩"
 first_name: "倩倩"
-summary: "Wedding planner with 喜嫁婚礼 coordinating Moon's wedding; raised the online dress selection in the wedding group."
-rank: 2
-updated: "2026-11-30"
+summary: "Wedding planner with 喜嫁婚礼 coordinating Moon's wedding; raised the online dress selection in the wedding group, now completed."
+rank: "2"
+updated: "2026-12-02"
 ---
 
 # 倩倩
@@ -15,6 +15,7 @@ updated: "2026-11-30"
 
 ## History
 - 2026-11-29: asked in the wedding group at noon whether Moon and his wife were free to choose wedding dresses online; 🌙 replied they would do it the next day at 11:30, setting the online dress selection for 2026-11-30 at 11:30.
+- 2026-11-30: online wedding dress selection scheduled for 11:30; by 2026-12-01 it was reported completed in the daily backup summary.
 
 ## The relationship
 - A wedding-planning contact: the interaction so far is coordinating arrangements through the group chat, with the planner raising scheduling questions and Moon's wife replying to set times.
@@ -24,6 +25,6 @@ updated: "2026-11-30"
 - Wedding planning, including the online wedding dress selection.
 
 ## Open threads
-- [ ] Online wedding dress selection scheduled for 2026-11-30 at 11:30 with Moon, his wife and the wedding planner; the platform/link was unknown and no completion was reported in the evidence so far.
+- [x] Online wedding dress selection scheduled for 2026-11-30 at 11:30 with Moon, his wife and the wedding planner; reported completed by 2026-12-01.
 
 ## Strengthening

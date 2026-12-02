@@ -220,6 +220,8 @@ entries:
     status: available
   movemate:
     status: available
+  muse_mail:
+    status: connected
   myprotein:
     status: available
   notion:

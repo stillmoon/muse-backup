@@ -134,3 +134,13 @@ outcomes:
   eligible_evidence: 0
   open_repair_threads: 0
   classification: insufficient
+- observed_at: 2026-12-02T02:27:13.212113Z
+  correction_free_rate: 1.0
+  eligible_evidence: 12
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T02:29:19.191239Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient

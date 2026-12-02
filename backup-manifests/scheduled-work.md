@@ -1,7 +1,9 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-02（Asia/Shanghai）。
+生成时间：2026-12-03（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
+
+本次相对 2026-12-02：`cron.list` 返回的 29 项定时任务无变化。
 
 ## 定时任务（cron）
 
