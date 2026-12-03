@@ -92,6 +92,8 @@ entries:
     status: available
   facebook_cli:
     status: available
+  fever:
+    status: available
   fidexa:
     status: available
   figma:
@@ -379,6 +381,8 @@ entries:
   workouter:
     status: available
   zapier:
+    status: available
+  zendesk:
     status: available
   zocdoc:
     status: available

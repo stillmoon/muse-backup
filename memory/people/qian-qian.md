@@ -2,7 +2,7 @@
 display_name: "倩倩"
 first_name: "倩倩"
 summary: "Wedding planner with 喜嫁婚礼 coordinating Moon's wedding; raised the online dress selection in the wedding group, now completed."
-rank: "2"
+rank: 3
 updated: "2026-12-02"
 ---
 

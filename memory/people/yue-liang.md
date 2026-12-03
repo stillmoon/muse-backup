@@ -2,7 +2,7 @@
 display_name: "🌙"
 nickname: "老婆"
 summary: "Moon's wife; WeChat contact remarked 🌙, addressed affectionately as 宝宝; online wedding dress selection completed."
-rank: "1"
+rank: 1
 updated: "2026-12-02"
 ---
 

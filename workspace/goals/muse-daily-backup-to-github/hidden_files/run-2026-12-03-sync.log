@@ -2,3 +2,8 @@
 == memory/ ==
 == dreams/alignment/derived + repair (raw 缺失，跳过) ==
 == workspace whitelist dirs ==
+== workspace/system/system_prompt.md ==
+== workspace/cron.d/daily (只含备份任务自己的定义；源目录现为空，定义已移至 goal crons，--delete 会清掉旧副本) ==
+== config (4 files only) ==
+== .ssh/ (no excludes file, approved) ==
+== done ==
