@@ -165,3 +165,30 @@
   - `cron.list` 相对昨日：新增 `openclash-ncsi-noon-check-20261204`（runonce，2026-12-04 12:30）；系统任务 `deterministic-doctor` 本次未再返回，原因未明，留待观察。
   - `~/workspace/cron.d/` 出现新目录 `_archive/` 与 `minutely/`：同步时一度把 9 个其他任务的定义文件与 heartbeat 定义带进暂存区，已按白名单（只备份备份任务自己的定义）剔除，仅保留 `_archive/muse-daily-backup__daily@03:00:00.md`；同步脚本已修正（`workspace/goals/muse-daily-backup-to-github/hidden_files/backup-sync.sh`），以后只同步备份任务自己的定义文件。
   - `/tmp/muse-backup-excludes.txt` 不存在（/tmp 被清理），本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
+
+## 2026-12-05
+
+- 提交 SHA：`92679241cfbc9a0713d50f5c1687456a71b93395`
+- 提交信息：`Backup 2026-12-05: Muse config, memory, goals, manifests`
+- 文件数：265（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD` 的 SHA 一致；`git push` 正常（6c288a1..9267924）。本次提交 23 个文件，均为预期文本改动（MEMORY.md、config、dreams/alignment、memory/2026-12-04.md 与 bank、4 份清单、fire-inspection 目标 GOAL.md、workspace/memory 对账文件、system_prompt、同步日志）。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库）：
+  - `workspace/user/files/combined_0_zu0w.mp4`（视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`、`workspace/user/files/1000043173_0_8rr3.jpg`（图片，最后一张为新增）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`（图片）
+  - `workspace/your_files/github-backup-from-scratch/.src/validate/page-1.png`～`page-9.png`（截图）
+  - `workspace/your_files/github-backup-from-scratch/github-backup-from-scratch.pdf`（PDF）
+  - `memory/bank/reflections.md`（大文本，已正常备份，不计入跳过）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - `hooks.list` 本次运行工具不可用（本 agent 无 hooks 命名空间），未能重新核对；上次核对（2026-11-28）返回为空。
+  - `feed.prompt_get` 本次运行工具不可用（调用报 Unknown tool，与此前多日相同），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表进行中 9 项（与昨日相同）、已完成 13 项（`fire-inspection-image-verification` 已于 2026-12-04 完成）。
+  - `cron.list` 相对昨日：28 项，减少 `openclash-ncsi-noon-check-20261204`（runonce 已执行完毕）；`deterministic-doctor` 仍未返回。
+  - `/tmp/muse-backup-excludes.txt` 不存在（/tmp 被清理），本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
