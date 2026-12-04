@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-12-04（Asia/Shanghai）。
+生成时间：2026-12-05（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -25,4 +25,4 @@
 | goal_e7349a7acb0c | openclash-windows-ncsi-exemption-fix | OpenClash Windows NCSI exemption fix | 进行中 |
 | goal_c53b5d3ecee9 | aws-kiro-account-verification | AWS Kiro account verification | 进行中 |
 
-另有 13 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-03 的变化：新增进行中事项 `openclash-windows-ncsi-exemption-fix`（goal_e7349a7acb0c，2026-12-03 创建，Windows 任务栏无网络图标修复跟进）与 `aws-kiro-account-verification`（goal_c53b5d3ecee9，2026-12-03 创建，AWS Kiro 账号验证暂缓）；进行中 9 项，已完成 13 项。
+另有 13 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-04 的变化：进行中仍为 9 项（与昨日相同）；`fire-inspection-image-verification`（goal_48b8a8782c1d）已于 2026-12-04 完成，计入已完成 13 项。

@@ -19,9 +19,15 @@ done
 # 目录（--delete 保持与 home 一致）
 rsync -a --delete --exclude-from="$EXCL" "$SRC/memory/" "$C/memory/"
 rsync -a --delete --exclude-from="$EXCL" "$SRC/dreams/alignment/" "$C/dreams/alignment/"
-for d in goals your_files user custom-skills custom-connectors memory cron.d; do
+for d in goals your_files user custom-skills custom-connectors memory; do
   rsync -a --delete --exclude-from="$EXCL" "$SRC/workspace/$d/" "$C/workspace/$d/"
 done
+# workspace/cron.d：白名单只含备份任务自己的定义文件（归档副本）；其余任务定义不进仓库
+mkdir -p "$C/workspace/cron.d/_archive"
+[ -f "$SRC/workspace/cron.d/_archive/muse-daily-backup__daily@03:00:00.md" ] && rsync -a "$SRC/workspace/cron.d/_archive/muse-daily-backup__daily@03:00:00.md" "$C/workspace/cron.d/_archive/muse-daily-backup__daily@03:00:00.md"
+find "$C/workspace/cron.d" -type f ! -name 'muse-daily-backup__daily@03:00:00.md' -delete 2>/dev/null
+find "$C/workspace/cron.d" -type d -empty -delete 2>/dev/null
+mkdir -p "$C/workspace/cron.d/daily"
 # workspace/system 只备份 system_prompt.md
 [ -f "$SRC/workspace/system/system_prompt.md" ] && rsync -a "$SRC/workspace/system/system_prompt.md" "$C/workspace/system/system_prompt.md"
 # config 只备份 4 个文件

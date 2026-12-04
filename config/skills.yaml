@@ -36,6 +36,8 @@ entries:
     status: available
   capital_one_shopping:
     status: available
+  careem:
+    status: available
   carrefour:
     status: available
   certarc:
@@ -205,6 +207,8 @@ entries:
   lovable:
     status: available
   luau:
+    status: available
+  lugg:
     status: available
   luma:
     status: available

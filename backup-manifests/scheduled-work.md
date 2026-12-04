@@ -1,9 +1,9 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-04（Asia/Shanghai）。
+生成时间：2026-12-05（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
-本次相对 2026-12-03：`cron.list` 返回 29 项。新增 1 项：`openclash-ncsi-noon-check-20261204`（runonce@2026-12-04T12:30:00，归属 goal:openclash-windows-ncsi-exemption-fix，OpenClash NCSI 中午更新后确认）；减少 1 项：`deterministic-doctor`（interval@1h，系统任务）本次未再返回，原因未明，留待观察（系统任务由运行时管理）。
+本次相对 2026-12-04：`cron.list` 返回 28 项。减少 1 项：`openclash-ncsi-noon-check-20261204`（runonce，2026-12-04 12:30 已执行完毕，不再返回）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
 
 ## 定时任务（cron）
 
@@ -36,7 +36,6 @@
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
-| openclash-ncsi-noon-check-20261204 | runonce@2026-12-04T12:30:00 | 是 | 否 | goal:openclash-windows-ncsi-exemption-fix | workspace/goals/openclash-windows-ncsi-exemption-fix/crons/runonce/openclash-ncsi-noon-check-20261204__runonce@2026-12-04T12:30:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
