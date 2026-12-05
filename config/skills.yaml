@@ -74,6 +74,8 @@ entries:
     status: available
   dns_doctor:
     status: available
+  doordash_mcp:
+    status: available
   dreamrender:
     status: available
   dropbox:
@@ -383,6 +385,8 @@ entries:
   wix:
     status: available
   workouter:
+    status: available
+  xero:
     status: available
   zapier:
     status: available

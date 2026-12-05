@@ -1,9 +1,9 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-05（Asia/Shanghai）。
+生成时间：2026-12-06（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
-本次相对 2026-12-04：`cron.list` 返回 28 项。减少 1 项：`openclash-ncsi-noon-check-20261204`（runonce，2026-12-04 12:30 已执行完毕，不再返回）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
+本次相对 2026-12-05：`cron.list` 返回 30 项，增加 2 项一次性任务：`baidu-cooldown-retest-20261206`（2026-12-06 10:50:28）与 `darner-stability-check-20261206`（2026-12-06 11:12:43）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
 
 ## 定时任务（cron）
 
@@ -33,14 +33,14 @@
 | feed-pulse-21 | daily@21:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-21__daily@21:00:00_user_current.md |
 | feed-pulse-22 | daily@22:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-22__daily@22:00:00_user_current.md |
 | feed-pulse-23 | daily@23:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-23__daily@23:00:00_user_current.md |
+| baidu-cooldown-retest-20261206 | runonce@2026-12-06T10:50:28 | 是 | 否 | goal:goal | workspace/goals/goal/crons/runonce/baidu-cooldown-retest-20261206__runonce@2026-12-06T10:50:28.md |
+| darner-stability-check-20261206 | runonce@2026-12-06T11:12:43 | 是 | 否 | goal:gta6-darner | workspace/goals/gta6-darner/crons/runonce/darner-stability-check-20261206__runonce@2026-12-06T11:12:43.md |
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
-
-变化（相对 2026-11-29）：`muse-daily-backup` 的归属与定义文件路径变了——运行时把它挂到了目标 `goal:muse-daily-backup-to-github` 下，定义文件从 `workspace/cron.d/daily/` 移至 `workspace/goals/muse-daily-backup-to-github/crons/daily/`，旧路径的副本已随本次同步从仓库删除，新路径的定义文件已随 `workspace/goals/` 进仓库。
 
 ## Hook
 

@@ -1,0 +1,29 @@
+name: shopping_login_wall
+title: Shopping login walls
+description: Handle retailer login walls during shopping by asking once, checking alternate stores before claiming they avoid login, and giving a provisional list while price verification waits.
+category: Shopping
+include_in_prompt: false
+amends:
+  skill: shopping
+  reviewed_revision: ee1e4438fff0913e5c183d25343baf84ac2a6894ca0d1eb47fa595058ef6fbee
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:f6572c1e-aefe-4ef0-87ea-147ac653b79a
+  - message:assistant-msg-19a597e4-2e39-5265-b792-95dc1a9afb96
+  - message:assistant-msg-aa714027-1d9f-50a7-b897-199678c601b8e
+  - message:assistant-msg-d338ae36-7524-afca-d791-cdc26c606c8e
+  - message:assistant-msg-acd56073-1fc4-5484-94a9-a8c0d962939b
+  - message:assistant-msg-4abe6dbc-ad51-54d7-8e9e-9fd1c7b96135
+  - message:assistant-msg-97e18862-0217-3fc1-bc75-6f0a1057faf0
+  - message:assistant-msg-f79e0898-812f-7441-8ec5-df759917b774
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Across at least two shopping requests in the window that hit a retailer login wall, each sends at most one login request with no repeat reminders, no alternate store is claimed to avoid login before its page is checked, a provisional list with unverified price and stock clearly labelled is delivered without waiting for task timeouts, and the user does not correct the handling. Fewer than two such requests is inconclusive, not success.
+    window_days: 30
+  needs_review: false
+  rationale: In one 15 item shopping request (message:f6572c1e-aefe-4ef0-87ea-147ac653b79a) the user was asked to log in four times across about four and a half hours and two timed out browser tasks (message:assistant-msg-19a597e4-2e39-5265-b792-95dc1a9afb96, message:assistant-msg-aa714027-1d9f-50a7-b897-199678c601b8e, message:assistant-msg-4abe6dbc-ad51-54d7-8e9e-9fd1c7b96135, message:assistant-msg-97e18862-0217-3fc1-bc75-6f0a1057faf0), was told an alternate store removed the need to log in before that store was checked and then corrected minutes later (message:assistant-msg-d338ae36-7524-afca-d791-cdc26c606c8e, message:assistant-msg-acd56073-1fc4-5484-94a9-a8c0d962939b), and only received a provisional honestly labelled candidate list at the end (message:assistant-msg-f79e0898-812f-7441-8ec5-df759917b774). I read the system shopping skill at revision ee1e4438fff0913e5c183d25343baf84ac2a6894ca0d1eb47fa595058ef6fbee and searched the catalog. It covers verification and presentation but gives no login wall handling, no ask once rule and no provisional list shape, so this amendment adds exactly that correction without copying the base. The remaining window evidence did not support another change. Cron runs succeeded, the fire demo and backup work completed, the reachable machine correction was a single instance already recorded in standing context, verify_deployed_version is inside its measurement window until 2026-12-22, and the 101 terminal tool failures carry scattered tool names with no error detail or single mechanism. Learned skills number two active, so no consolidation is due.
+  review_after: 2027-01-04T02:28:31.230095+00:00
+  reviewed_at: 2026-12-05T02:28:31.230095+00:00
+  run_id: sirun_dd7dc1f2a9064067a9ccc99c550b41ae
