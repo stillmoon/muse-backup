@@ -1,14 +1,15 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-06（Asia/Shanghai）。
+生成时间：2026-12-07（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
-本次相对 2026-12-05：`cron.list` 返回 30 项，增加 2 项一次性任务：`baidu-cooldown-retest-20261206`（2026-12-06 10:50:28）与 `darner-stability-check-20261206`（2026-12-06 11:12:43）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
+本次相对 2026-12-06：`cron.list` 返回 29 项，减少 2 项已执行的一次性任务 `baidu-cooldown-retest-20261206` 与 `darner-stability-check-20261206`，增加 1 项 `darner-update-check`（interval@6h，larp-amd 更新检查，归属 goal:darner）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
 
 ## 定时任务（cron）
 
 | id | 频率（schedule_key） | 启用 | 系统任务 | 归属（owner） | 定义文件 |
 |---|---|---|---|---|---|
+| darner-update-check | interval@6h | 是 | 否 | goal:darner | workspace/goals/darner/crons/hourly/darner-update-check__interval@6h.md |
 | feed-pulse-00 | daily@00:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-00__daily@00:00:00_user_current.md |
 | feed-pulse-01 | daily@01:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-01__daily@01:00:00_user_current.md |
 | feed-pulse-02 | daily@02:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-02__daily@02:00:00_user_current.md |
@@ -33,8 +34,6 @@
 | feed-pulse-21 | daily@21:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-21__daily@21:00:00_user_current.md |
 | feed-pulse-22 | daily@22:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-22__daily@22:00:00_user_current.md |
 | feed-pulse-23 | daily@23:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-23__daily@23:00:00_user_current.md |
-| baidu-cooldown-retest-20261206 | runonce@2026-12-06T10:50:28 | 是 | 否 | goal:goal | workspace/goals/goal/crons/runonce/baidu-cooldown-retest-20261206__runonce@2026-12-06T10:50:28.md |
-| darner-stability-check-20261206 | runonce@2026-12-06T11:12:43 | 是 | 否 | goal:gta6-darner | workspace/goals/gta6-darner/crons/runonce/darner-stability-check-20261206__runonce@2026-12-06T11:12:43.md |
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
