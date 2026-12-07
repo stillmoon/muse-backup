@@ -1,9 +1,9 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-07（Asia/Shanghai）。
+生成时间：2026-12-08（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
-本次相对 2026-12-06：`cron.list` 返回 29 项，减少 2 项已执行的一次性任务 `baidu-cooldown-retest-20261206` 与 `darner-stability-check-20261206`，增加 1 项 `darner-update-check`（interval@6h，larp-amd 更新检查，归属 goal:darner）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
+本次相对 2026-12-07：`cron.list` 返回 31 项，增加 2 项一次性任务 `larp-451-first-run-checkin`（runonce@2026-12-08T09:51:32，归属 goal:darner）与 `weekly-report-w50-trial`（runonce@2026-12-11T15:55:28，归属 goal:goal-2）；`deterministic-doctor` 本次仍未返回（系统任务由运行时管理）。
 
 ## 定时任务（cron）
 
@@ -35,9 +35,11 @@
 | feed-pulse-22 | daily@22:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-22__daily@22:00:00_user_current.md |
 | feed-pulse-23 | daily@23:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-23__daily@23:00:00_user_current.md |
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
+| larp-451-first-run-checkin | runonce@2026-12-08T09:51:32 | 是 | 否 | goal:darner | workspace/goals/darner/crons/runonce/larp-451-first-run-checkin__runonce@2026-12-08T09:51:32.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
+| weekly-report-w50-trial | runonce@2026-12-11T15:55:28 | 是 | 否 | goal:goal-2 | workspace/goals/goal-2/crons/runonce/weekly-report-w50-trial__runonce@2026-12-11T15:55:28.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
 

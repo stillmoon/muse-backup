@@ -1,7 +1,7 @@
 ---
 display_name: "爷爷"
 summary: "Moon's grandfather; birthday is December 3, marked in Moon's phone calendar as “我爷生日”."
-rank: "2"
+rank: 2
 updated: "2026-12-03"
 ---
 
