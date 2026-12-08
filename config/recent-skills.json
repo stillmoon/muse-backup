@@ -5,7 +5,7 @@
     "dispatch_dsh_workers": 1795792105104,
     "dispatch_opencode_workers": 1796460527038,
     "email_management": 1796096777527,
-    "file_hosting": 1795187805033,
+    "file_hosting": 1796726361216,
     "image_search": 1796138160134,
     "marketplaces": 1794900482712,
     "marketplaces_xianyu": 1794911473725,
@@ -13,6 +13,7 @@
     "place_discovery": 1794901077024,
     "shopping": 1796403084350,
     "subscription_status": 1795167556723,
+    "verify_deal_eligibility": 1796689682099,
     "verify_deployed_version": 1795599095693
   }
 }

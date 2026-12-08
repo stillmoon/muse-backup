@@ -1,14 +1,4 @@
 outcomes:
-- observed_at: 2026-11-21T02:33:52.624204Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-22T02:27:13.236922Z
-  correction_free_rate: 1.0
-  eligible_evidence: 8
-  open_repair_threads: 0
-  classification: insufficient
 - observed_at: 2026-11-22T02:29:58.277444Z
   correction_free_rate: 0.0
   eligible_evidence: 0
@@ -145,6 +135,16 @@ outcomes:
   open_repair_threads: 0
   classification: helped
 - observed_at: 2026-12-07T02:33:55.286311Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-08T02:27:13.210649Z
+  correction_free_rate: 1.0
+  eligible_evidence: 22
+  open_repair_threads: 0
+  classification: helped
+- observed_at: 2026-12-08T02:28:22.233423Z
   correction_free_rate: 0.0
   eligible_evidence: 0
   open_repair_threads: 0
