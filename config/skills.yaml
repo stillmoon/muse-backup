@@ -298,6 +298,8 @@ entries:
     status: available
   klaviyo:
     status: available
+  klook:
+    status: available
   klynx:
     status: available
   krea:
@@ -583,6 +585,8 @@ entries:
   trustandwill:
     status: available
   trvlrr:
+    status: available
+  turkish_airlines:
     status: available
   typeform:
     status: available

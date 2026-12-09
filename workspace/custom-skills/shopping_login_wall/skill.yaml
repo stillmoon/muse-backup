@@ -5,25 +5,20 @@ category: Shopping
 include_in_prompt: false
 amends:
   skill: shopping
-  reviewed_revision: b03d2585b82fd43e3cf925d6fc8443079ca77e615ad4909252ce32d195490dd7
+  reviewed_revision: b4eb5f249ddaf217ecfc6eaed9dcc9eadf6c539487b418f597e7a22a38fecb87
 skill_improvement:
   managed: true
   status: active
   evidence_handles:
-  - message:f6572c1e-aefe-4ef0-87ea-147ac653b79a
-  - message:assistant-msg-19a597e4-2e39-5265-b792-95dc1a9afb96
-  - message:assistant-msg-aa714027-1d9f-50a7-b897-199678c601b8e
-  - message:assistant-msg-d338ae36-7524-afca-d791-cdc26c606c8e
-  - message:assistant-msg-acd56073-1fc4-5484-94a9-a8c0d962939b
-  - message:assistant-msg-4abe6dbc-ad51-54d7-8e9e-9fd1c7b96135
-  - message:assistant-msg-97e18862-0217-3fc1-bc75-6f0a1057faf0
-  - message:assistant-msg-f79e0898-812f-7441-8ec5-df759917b774
+  - /opt/muse/skills/shopping/SKILL.md
+  - /home/hatch/workspace/custom-skills/shopping_login_wall/SKILL.md
+  - /home/hatch/workspace/custom-skills/shopping_login_wall/skill.yaml
   measurement:
     proxy_metric_id: objective_success_rate
     success_criterion: Across at least two shopping requests in the window that hit a retailer login wall, each sends at most one login request with no repeat reminders, no alternate store is claimed to avoid login before its page is checked, a provisional list with unverified price and stock clearly labelled is delivered without waiting for task timeouts, and the user does not correct the handling. Fewer than two such requests is inconclusive, not success.
     window_days: 30
   needs_review: false
-  rationale: 'The inventory marks shopping_login_wall for review because its reviewed shopping base ee1e4438fff0913e5c183d25343baf84ac2a6894ca0d1eb47fa595058ef6fbee changed to b03d2585b82fd43e3cf925d6fc8443079ca77e615ad4909252ce32d195490dd7. I read the current base at /opt/muse/skills/shopping/SKILL.md and the amendment at /home/hatch/workspace/custom-skills/shopping_login_wall/SKILL.md. The current base covers retailer connector search, product verification, checking another seller when one cannot be verified, presentation and price watches, but it still gives no ask-once login rule, no requirement to check an alternate retailer before claiming it avoids login, and no provisional honestly labelled list while login verification waits. The amendment therefore still applies and does not duplicate or conflict with the changed base, so this proposal only renews amends.reviewed_revision to the current base revision and preserves the existing instructions, scope, include_in_prompt choice and learning history. No other change is proposed: the weekly-report lessons from this window are already encoded in the Magpie Library instructions synced to the other harnesses, the Hermes weekly-report skill v2, MEMORY.md and the alignment synthesis; cron runs succeeded; the terminal tool failures carry tool names and call ids without one recurring mechanism; and the four active learned skills do not call for consolidation.'
-  review_after: 2027-01-07T02:28:22.106858+00:00
-  reviewed_at: 2026-12-08T02:28:22.106858+00:00
-  run_id: sirun_76108d22312b4e39825aa953a50b52b5
+  rationale: 'The inventory marks shopping_login_wall needs_review because its reviewed shopping base b03d2585b82fd43e3cf925d6fc8443079ca77e615ad4909252ce32d195490dd7 changed to b4eb5f249ddaf217ecfc6eaed9dcc9eadf6c539487b418f597e7a22a38fecb87. I read the current base at /opt/muse/skills/shopping/SKILL.md and the amendment at /home/hatch/workspace/custom-skills/shopping_login_wall/SKILL.md. The current base covers retailer connector search, required attributes, parallel product search, verification, checking another seller when one cannot be verified, resolution, presentation, deals, photo search, links and purchase, but it still gives no ask-once login rule, no requirement to check an alternate retailer before claiming it avoids login, and no provisional honestly labelled list while login verification waits. The amendment therefore still applies without duplicating or conflicting with the changed base, so this proposal only renews amends.reviewed_revision to the current base revision and preserves the existing instructions, scope, include_in_prompt choice and learning history. No other change is proposed: cron runs in the window all succeeded with zero failures, the terminal tool failures carry tool names and call ids without one recurring mechanism, the deterministic repeated-handoff candidates are objective-loop policy rather than a managed skill fix, the Dec 8 effective-settings lesson belongs with verify_deployed_version which remains inside its measurement window until 2026-12-22 so it is not layered on now, and the four active learned skills do not call for consolidation.'
+  review_after: 2027-01-08T02:29:01.444784+00:00
+  reviewed_at: 2026-12-09T02:29:01.444784+00:00
+  run_id: sirun_10fafa0b57de4a079e0b65905162dd4e
