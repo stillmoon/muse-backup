@@ -292,6 +292,8 @@ entries:
     status: available
   kaizer:
     status: available
+  kakaopay:
+    status: available
   kavak:
     status: available
   keywordise:
@@ -357,6 +359,8 @@ entries:
   muse_mail:
     status: connected
   myprotein:
+    status: available
+  myrealtrip_inc:
     status: available
   networkos:
     status: available
@@ -469,6 +473,8 @@ entries:
   runway_mcp:
     status: available
   ryze_ai:
+    status: available
+  salesforce:
     status: available
   salonrenter:
     status: available

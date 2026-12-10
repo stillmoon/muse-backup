@@ -1,6 +1,6 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-10（Asia/Shanghai）。
+生成时间：2026-12-11（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
 
@@ -8,6 +8,7 @@
 
 | id | 频率（schedule_key） | 启用 | 系统任务 | 归属（owner） | 定义文件 |
 |---|---|---|---|---|---|
+| binance-earn-renewal-check-20261212 | runonce@2026-12-12T09:21:00 | 是 | 否 | goal:usdt-usdc | workspace/goals/usdt-usdc/crons/runonce/binance-earn-renewal-check-20261212__runonce@2026-12-12T09:21:00.md |
 | darner-update-check | interval@6h | 是 | 否 | goal:darner | workspace/goals/darner/crons/hourly/darner-update-check__interval@6h.md |
 | feed-pulse-00 | daily@00:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-00__daily@00:00:00_user_current.md |
 | feed-pulse-01 | daily@01:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-01__daily@01:00:00_user_current.md |

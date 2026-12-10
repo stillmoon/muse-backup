@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-12-10（Asia/Shanghai）。
+生成时间：2026-12-11（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -29,4 +29,6 @@
 | goal_52405a516903 | openclash-download-node-routing | OpenClash Download node routing | 进行中 |
 | goal_443a27705c8a | openclash-upgrade | OpenClash upgrade | 进行中 |
 
-另有 17 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-09：进行中仍为 13 项，已完成由 16 项增至 17 项（新增 `work-pc-clickfix-incident-follow-up`，2026-12-09 完成）。
+| goal_2ccda7dc19ae | usdt-usdc | 币安 USDT/USDC 活期加成续期核查 | 进行中 |
+
+另有 17 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-10：进行中由 13 项增至 14 项（新增 `usdt-usdc`），已完成仍为 17 项。
