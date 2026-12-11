@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-12-11（Asia/Shanghai）。
+生成时间：2026-12-12（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -20,7 +20,7 @@
 | goal_152aff14b026 | darner | Darner 更新监控 | 进行中 |
 | goal_1cb2d94d30ad | douyin-wheel-alignment-and-safety-inspection-order | Douyin wheel alignment and safety inspection order | 进行中 |
 | goal_32e81a44481b | drama-studio-screenwriter-agent | Drama-studio screenwriter Agent | 进行中 |
-| goal_8e2fc15d0db5 | goal-2 | 周报素材卡新流程首周验证 | 进行中 |
+| goal_30c2f40187b4 | google-ai | Google AI 日区账号改区与订阅 | 进行中 |
 | goal_2cb9b3327d2e | google-ai-pro-free-trial-g1-acq-plus | Google AI Pro free trial (g1-acq-plus) | 进行中 |
 | goal_1405cc7a40e0 | hyperdown-daily-check-in-automation | Hyperdown daily check-in automation | 进行中 |
 | goal_620501fcdbb3 | hyper-ai-spec-fire-inspection-v3-interface-design | Hyper-ai-spec fire-inspection v3 interface design | 进行中 |
@@ -31,4 +31,4 @@
 
 | goal_2ccda7dc19ae | usdt-usdc | 币安 USDT/USDC 活期加成续期核查 | 进行中 |
 
-另有 17 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-10：进行中由 13 项增至 14 项（新增 `usdt-usdc`），已完成仍为 17 项。
+另有 18 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-11：进行中仍为 14 项（新增 `google-ai`，`goal-2` 周报素材卡首周验证已完成），已完成由 17 项增至 18 项。

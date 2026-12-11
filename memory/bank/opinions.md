@@ -19,3 +19,5 @@ Stable preferences, opinions, and value judgements.
 - 全文已存 `~/workspace/moon-principles.md`，摘要已写入 `~/MEMORY.md` Preferences。 (src: memory/2026-11-28.md:450)
 - 未完成、不要记为已完成：尚未 clone、尚未跑首次完整备份、尚未读回核对 `MEMORY.md`/`PROACTIVE_PREFERENCES.md`、尚未建 03:00 定时任务。等 Moon 确认 Deploy Key 加好后，先重测 443 隧道认证，通了再继续第 3 节流程。 (src: memory/2026-11-28.md:461)
 - 首次备份提交链（均已 push 且本地与远程 SHA 核对一致）：主提交 `6f8230b`（2026-11-28，198 个文件，`Backup 2026-11-28: Muse config, memory, goals, manifests`）→ run-log 提交 `d2b33ee` → 备份任务定义提交 `0f3bef1`（含 `workspace/cron.d/daily/muse-daily-backup__daily@03:00:00.md`）。GitHub 读回 `MEMORY.md`、`PROACTIVE_PREFERENCES.md` 内容无误。 (src: memory/2026-11-29.md:7)
+- Moon wanted the script-analysis section of his weekly report to note that the Agent + Skill approach theoretically has a higher ceiling and makes feature/effect tuning clearer than the previous approach. (src: memory/2026-12-11.md:111)
+- Moon renamed the W50 report's second thinking item from '高并发改造思路' to '性能优化思路' and wanted it to explain why the optimisation was done, not only how. (src: memory/2026-12-11.md:115)

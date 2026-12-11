@@ -1,6 +1,6 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-11（Asia/Shanghai）。
+生成时间：2026-12-12（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
 
@@ -34,11 +34,11 @@
 | feed-pulse-21 | daily@21:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-21__daily@21:00:00_user_current.md |
 | feed-pulse-22 | daily@22:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-22__daily@22:00:00_user_current.md |
 | feed-pulse-23 | daily@23:00:00 | 是 | 是 | — | workspace/system-cron.d/daily/feed-pulse-23__daily@23:00:00_user_current.md |
+| google-ai-japan-region-checkin-20261214 | runonce@2026-12-14T16:39:36 | 是 | 否 | goal:google-ai | workspace/goals/google-ai/crons/runonce/google-ai-japan-region-checkin-20261214__runonce@2026-12-14T16:39:36.md |
 | heartbeat | interval@30m | 是 | 否 | — | workspace/cron.d/minutely/heartbeat__interval@30m.md |
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
-| weekly-report-w50-trial | runonce@2026-12-11T15:55:28 | 是 | 否 | goal:goal-2 | workspace/goals/goal-2/crons/runonce/weekly-report-w50-trial__runonce@2026-12-11T15:55:28.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
 
