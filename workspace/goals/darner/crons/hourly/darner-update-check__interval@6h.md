@@ -1,6 +1,6 @@
 ---
 id: darner-update-check
-title: larp-amd 更新检查
+title: larp-amd 更新监控
 enabled: true
 owner: goal:darner
 mode: task
@@ -13,7 +13,7 @@ delivery:
   - chat_id: 3c108053-c3b6-49c9-a78a-3aaf8b55f200
 metadata:
   tags: [cron:automatic-interval-anchor, cron:timing-window:3600s]
-  originating_chat_context_json: '{"chat_id":"3c108053-c3b6-49c9-a78a-3aaf8b55f200","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false}'
+  originating_chat_context_json: '{"chat_id":"2053133b-05cd-4839-bf86-803ee073c2a1","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"2bacef819bb39eac"}'
   presentation_locale: zh-CN
 ---
 检查 larp-amd 官方 GitHub 仓库 iceboerg00/larp-amd 的最新 release（可用 GitHub API 的 releases/latest 端点、官方 release 页面，或 git ls-remote --tags 核对；GitHub API 可能 403 限流，此时改用后两种）。Moon 2026-12-06 明确：主要盯 larp-amd，Darner 与 Kim 不再关注，不要检查或汇报那两个。

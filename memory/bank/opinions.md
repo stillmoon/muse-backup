@@ -2,7 +2,7 @@
 
 Stable preferences, opinions, and value judgements.
 
-- 主动关注优惠羊毛（消费券、满减、折扣），先核对银行卡资格再推荐；消息窗口 06:30–21:30，定时任务结果按任务排期、不受此时窗约束。杭州消费券活动提醒已停（2026-11-27，Moon 决定），一般优惠羊毛偏好继续。详见 ~/PROACTIVE_PREFERENCES.md。 (src: MEMORY.md:7)
+- 主动关注优惠羊毛，先核对银行卡资格再推荐；消息窗口 06:30–21:30，定时任务结果按排期、不受此时窗约束。杭州消费券提醒已停（2026-11-27），一般优惠偏好继续。详见 ~/PROACTIVE_PREFERENCES.md。 (src: MEMORY.md:7)
 - [preference|high] Moon requested to communicate in Chinese ("用中文") on 2026-11-17. (src: memory/2026-11-17.md:19)
 - Moon wants more proactive attention to discount/deal opportunities (优惠羊毛), such as consumption coupons and full-reduction offers (2026-11-17). Recorded in PROACTIVE_PREFERENCES.md and MEMORY.md. (src: memory/2026-11-18.md:23)
 - Option B (Let's Encrypt, recommended as lower-maintenance if Moon prefers not to handle cert files): Moon only adds an A record (e.g. magpie.stillmoon.top → 163.192.26.186, DNS Only), and Muse handles issuance and auto-renewal on the server. (src: memory/2026-11-18.md:96)
@@ -21,3 +21,5 @@ Stable preferences, opinions, and value judgements.
 - 首次备份提交链（均已 push 且本地与远程 SHA 核对一致）：主提交 `6f8230b`（2026-11-28，198 个文件，`Backup 2026-11-28: Muse config, memory, goals, manifests`）→ run-log 提交 `d2b33ee` → 备份任务定义提交 `0f3bef1`（含 `workspace/cron.d/daily/muse-daily-backup__daily@03:00:00.md`）。GitHub 读回 `MEMORY.md`、`PROACTIVE_PREFERENCES.md` 内容无误。 (src: memory/2026-11-29.md:7)
 - Moon wanted the script-analysis section of his weekly report to note that the Agent + Skill approach theoretically has a higher ceiling and makes feature/effect tuning clearer than the previous approach. (src: memory/2026-12-11.md:111)
 - Moon renamed the W50 report's second thinking item from '高并发改造思路' to '性能优化思路' and wanted it to explain why the optimisation was done, not only how. (src: memory/2026-12-11.md:115)
+- 查了：MEMORY.md（68 行，基线 48 行，2026-12-12 更新）、全局规则文件（仅 PROACTIVE_PREFERENCES.md 于 2026-11-29 改动；AGENTS/SOUL/IDENTITY/USER/TOOLS 基线后未改）、custom-skills（新增 secret_safe_diagnostics 12-06、shopping_login_wall 12-12；dispatch_dsh_workers 11-29 更新）、cron.list（含停用，invalid 为空）。MEMORY.md 索引本地路径逐个核对全部存在；Windows 路径 C:\Users\58368\IdeaProjects\drama-studio\AGENTS.md 本地无法核验。全文 ~/ 路径仅 ~/start-mika.sh 本地不存在，系手机 Termux 路径，非失效索引。密钥模式扫描计数均为 0。 (src: memory/2026-12-12.md:33)
+- 待 Moon 确认（未静默修复）：①旧规则残留——PROACTIVE_PREFERENCES.md:9 仍写「dsh 实施进度」主动推送（2026-11-27 条），MEMORY.md 索引仍指向 dispatch_dsh_workers 派工 playbook、AGENTS.md 标题仍为 dsh 派工，与 2026-11-28「后面干活都用 opencode（不用 dsh）」不一致，建议改为 opencode 口径或标注 dsh 仅历史参考；②cron 残留——binance-earn-renewal-check-20261212 已停用的一次性任务仍在列表（今日已跑完），darner-update-check 的 id/owner 仍带 darner 名（正文已是只盯 larp-amd），建议删前者、后者改名或保留说明；③MEMORY.md 15 天从 48 行涨到 68 行、最长单行 3234 字符，暂未见串台，但建议下次全面整理时瘦身。 (src: memory/2026-12-12.md:34)

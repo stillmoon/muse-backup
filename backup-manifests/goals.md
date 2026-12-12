@@ -1,6 +1,6 @@
 # 目标清单
 
-生成时间：2026-12-12（Asia/Shanghai）。
+生成时间：2026-12-13（Asia/Shanghai）。
 来源：`user_goal.list`、`tracking.list`。
 
 > 目标记录本身是运行时注册的，文件备份只能留清单，恢复后要重建注册。
@@ -18,7 +18,6 @@
 | goal_1fb62a4b97b1 | 15-item-cosmetics-set | 15-item cosmetics set | 进行中 |
 | goal_c53b5d3ecee9 | aws-kiro-account-verification | AWS Kiro account verification | 进行中 |
 | goal_152aff14b026 | darner | Darner 更新监控 | 进行中 |
-| goal_1cb2d94d30ad | douyin-wheel-alignment-and-safety-inspection-order | Douyin wheel alignment and safety inspection order | 进行中 |
 | goal_32e81a44481b | drama-studio-screenwriter-agent | Drama-studio screenwriter Agent | 进行中 |
 | goal_30c2f40187b4 | google-ai | Google AI 日区账号改区与订阅 | 进行中 |
 | goal_2cb9b3327d2e | google-ai-pro-free-trial-g1-acq-plus | Google AI Pro free trial (g1-acq-plus) | 进行中 |
@@ -29,6 +28,4 @@
 | goal_52405a516903 | openclash-download-node-routing | OpenClash Download node routing | 进行中 |
 | goal_443a27705c8a | openclash-upgrade | OpenClash upgrade | 进行中 |
 
-| goal_2ccda7dc19ae | usdt-usdc | 币安 USDT/USDC 活期加成续期核查 | 进行中 |
-
-另有 18 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-11：进行中仍为 14 项（新增 `google-ai`，`goal-2` 周报素材卡首周验证已完成），已完成由 17 项增至 18 项。
+另有 20 项已完成的 tracking 事项（不在上表内，恢复时按需核对）。本次相对 2026-12-12：进行中由 14 项减至 12 项（`douyin-wheel-alignment-and-safety-inspection-order`、`usdt-usdc` 已完成），已完成由 18 项增至 20 项。

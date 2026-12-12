@@ -10,5 +10,5 @@ Add an entry whenever you work something out worth keeping, for example:
 
 It starts empty and is meant to grow slowly. Don't pad it; a short, accurate file beats a long, stale one.
 
-## Windows 工作电脑与 dsh 派工（操作手册已归并）
-SSH 到 Windows 工作电脑、ACP 派 dsh 的全部操作经验（Windows cmd 坑、SSH 挂死、ACP 长连接超时、git commit -F）已于 2026-11-27 归并到 `~/workspace/winpc-ssh.md`（“经验教训”一节）与 `~/workspace/connection-guide-oci-windows.md`，见那两处。本文件只留真正通用的约定。
+## Windows 工作电脑与 opencode 派工（操作手册已归并）
+现行派工统一用 opencode（Moon 2026-11-28 决定），playbook 见 `~/workspace/custom-skills/dispatch_opencode_workers/SKILL.md`。SSH 到 Windows 工作电脑的操作经验（Windows cmd 坑、SSH 挂死、git commit -F；含历史 dsh/ACP 时期经验）已于 2026-11-27 归并到 `~/workspace/winpc-ssh.md`（“经验教训”一节）与 `~/workspace/connection-guide-oci-windows.md`，见那两处。本文件只留真正通用的约定。
