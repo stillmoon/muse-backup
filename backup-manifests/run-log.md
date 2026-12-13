@@ -417,3 +417,31 @@
   - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表进行中由 14 项减至 12 项（`douyin-wheel-alignment-and-safety-inspection-order`、`usdt-usdc` 已完成），已完成由 18 项增至 20 项。
   - `cron.list` 相对昨日：由 31 项减至 30 项，一次性任务 `binance-earn-renewal-check-20261212` 已执行完毕不再返回，无新增；`deterministic-doctor` 仍未返回。
   - `/tmp/muse-backup-excludes.txt` 不存在，本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`。
+
+## 2026-12-14
+
+- 提交 SHA：`ce7753c40dc82c614510677fa26f1e41891393e8`
+- 提交信息：`Backup 2026-12-14: Muse config, memory, goals, manifests`
+- 文件数：349（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD`、`refs/heads/main` 的 SHA 一致；`git push` 正常（828d84c..ce7753c）。本次提交 25 个文件，均为预期文本改动（MEMORY.md、dreams/alignment、memory/2026-12-13.md 与 bank、4 份清单、shopping_login_wall 技能、darner 监控任务定义与版本记录、今日同步日志、workspace/memory 对账状态与新增 7 个对账记录）；暂存区核对无二进制标记、无可疑凭证路径。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库，与昨日相同）：
+  - `workspace/user/files/Hyperdown_0_lesi.exe`（可执行文件）
+  - `workspace/user/files/combined_0_zu0w.mp4`（视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`、`workspace/user/files/1000043173_0_8rr3.jpg`、`workspace/user/files/372f024b-2e48-4d47-b31f-43140ff851c9_0_38sy.jpg`、`workspace/user/files/9742f977-cd4f-41e1-af1e-834325745106_1_45s2.jpg`、`workspace/user/files/e3d01ac4-2b0e-4d0f-b853-6178772431c2_0_xxtx.jpg`（图片）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`、`workspace/user/media_library/image/image.png`、`workspace/user/media_library/image/image-218fd564.png`、`workspace/user/media_library/image/image-81497e27.png`、`workspace/user/media_library/image/1796645751582.png`、`workspace/user/media_library/image/image-4b4c278d.png`（图片）
+  - `workspace/your_files/github-backup-from-scratch/.src/validate/page-1.png`～`page-9.png`（截图）
+  - `workspace/your_files/github-backup-from-scratch/github-backup-from-scratch.pdf`（PDF）
+  - `memory/bank/reflections.md`（约 1.7MB 纯文本，已正常备份，不计入跳过）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - `hooks.list` 本次运行工具不可用，未能重新核对；上次核对（2026-11-28）返回为空。
+  - `feed.prompt_get` 本次运行工具不可用（调用报 Unknown tool，与此前多日相同），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表进行中仍为 12 项，已完成仍为 20 项，`darner` 标题更新为「larp-amd 更新监控」。
+  - `cron.list` 相对昨日：仍为 30 项，无新增或移除；`deterministic-doctor` 仍未返回。
+  - `/tmp/muse-backup-excludes.txt` 不存在，本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`；其中 `*secret*` 规则使 `workspace/custom-skills/secret_safe_diagnostics/` 未进仓库（与此前一致）。
