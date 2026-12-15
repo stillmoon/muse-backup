@@ -258,6 +258,8 @@ entries:
     status: available
   ibotta:
     status: available
+  idealo:
+    status: available
   ifttt:
     status: available
   ilu_rennik:
@@ -593,6 +595,8 @@ entries:
   tpc_benchmarks:
     status: available
   trainingdojo:
+    status: available
+  tripcom:
     status: available
   trustandwill:
     status: available

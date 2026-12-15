@@ -1,0 +1,22 @@
+name: verify_state_before_asserting
+title: Verify actual state before asserting specifics
+description: Check the actual version, variant, progress or ownership behind a specific claim before stating a feature is missing, a path is right, an unlock is available or a device is the user's.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:62f960df-1b07-4b42-8347-954c9d190134
+  - message:fdddc2eb-f18f-486f-9adc-a8447305319e
+  - message:34146d3e-f312-420f-ab85-57a7828cb6e9
+  - message:de1eb15e-4e43-462a-8cfe-a0ae43665fc3
+  - message:45930afa-d29d-469c-947b-a48e2c037c7d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Across at least five episodes in the window involving a feature-absence claim, an app path, a guide unlock or location, or first-person device or purchase talk, no user correction shows the asserted state was wrong, unverified specifics are labelled as such, and no provisional device or purchase is recorded or propagated as the user's own. Fewer than five such episodes is inconclusive, not success.
+    window_days: 30
+  needs_review: false
+  rationale: 'In two days the same mechanism produced corrections across unrelated domains. Guide answers asserted a chapter-one weapon upgrade for a character not yet playable, a bar visible on the map that was not, and a neighbour car unreachable in chapter two that the user then drove (message:62f960df-1b07-4b42-8347-954c9d190134, message:fdddc2eb-f18f-486f-9adc-a8447305319e). A website-based claim that a remote tool had no direct-touch mode was disproved by its own source, where the mode existed behind a toggle (message:34146d3e-f312-420f-ab85-57a7828cb6e9). A guessed skill directory for the wrong product variant sent the user looking in the wrong place (message:de1eb15e-4e43-462a-8cfe-a0ae43665fc3). First-person phone talk was taken as the user''s own device, overwrote a known fact and drove a proactive message before the user corrected that it was a friend''s phone (message:45930afa-d29d-469c-947b-a48e2c037c7d). Skill search found no skill covering state checks before such assertions. verify_deployed_version covers fault diagnosis of an invoked build and verify_deal_eligibility covers offer eligibility, so this is a distinct method rather than an update to either.'
+  review_after: 2027-01-14T08:40:00+00:00
+  reviewed_at: 2026-12-15T08:40:00+00:00

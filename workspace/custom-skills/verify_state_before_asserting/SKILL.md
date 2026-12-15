@@ -1,0 +1,49 @@
+# Verify actual state before asserting specifics
+
+## Name the state the claim depends on
+
+- Identify the exact state behind the claim before answering, such as the product variant, app version, chapter or progress point, map visibility, account region or who owns the device in question.
+
+- Treat a specific claim as unverified until that state is checked. Specifics include a missing feature, a file path, a fixed spawn or location, an unlock and a recommendation that only works in one state.
+
+- Keep one consistent recommendation across the thread. Correct your own earlier claim openly as soon as better information appears instead of quietly reversing it.
+
+## Check the source that can settle it
+
+- Read the source code or the installed files before declaring a feature missing when the project is open or local. A marketing page or gesture guide not mentioning a mode does not prove the mode is absent, and a toggle may hide it.
+
+- Confirm which product variant and edition the user has before giving a directory, menu path or setting location. Variants of one product family often store files in different places.
+
+- Check progress, unlocks and what the user can actually see before giving guide directions. Do not assume a place, character, shop or mechanic is available at the current chapter or on the current map.
+
+- Label fixed-spawn, location and respawn claims as unverified unless a source you checked establishes them. Say what to look for instead of inventing a precise spot.
+
+- Use the names the user sees in their own interface or game first. Add another language or the original name only when they cannot find it.
+
+## Keep ownership provisional
+
+- Hold first-person device, account and purchase talk as provisional when it conflicts with a known fact about the user. It may be a friend, a hypothetical or a gift.
+
+- Answer the question inside the thread without recording the device or purchase as the user's own, and without carrying it into other threads or proactive messages, until the user confirms it is theirs.
+
+- Ask one short confirming question when ownership would change the advice or a stored fact. Otherwise keep the answer useful for either owner.
+
+## Present what you checked
+
+- State the state you verified and the source you checked it against when the answer turns on it, in one short line.
+
+- Give the quickest check that would settle anything still unverified, such as a toggle to try, a map marker to look for or a directory to open.
+
+- Prefer running a runnable check yourself over handing the user a command to run, when you have access to the machine or service involved.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Ask for a screenshot of the current map, settings page or directory when the visible state would settle the question faster than another search.
+
+- Search the project issue tracker and release notes for the feature name when the source is not available. A closed request or a changelog entry often names the toggle or the version that added it.
