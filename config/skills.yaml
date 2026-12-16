@@ -140,6 +140,8 @@ entries:
     status: available
   dropbox:
     status: available
+  dubizzle:
+    status: available
   easyjet:
     status: available
   eight_sleep:
@@ -556,6 +558,8 @@ entries:
     status: available
   sweetgreen:
     status: available
+  swiggy:
+    status: available
   tabico:
     status: available
   tai_ecosistema:
@@ -657,6 +661,8 @@ entries:
   zmanim_by_kavana:
     status: available
   zocdoc:
+    status: available
+  zomato:
     status: available
   zoom:
     status: available
