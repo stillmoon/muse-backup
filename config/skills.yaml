@@ -95,8 +95,10 @@ entries:
   close:
     status: available
   cloudflare:
-    status: available
+    status: connected
   clutch:
+    status: available
+  coinbase:
     status: available
   connily:
     status: available
@@ -352,6 +354,8 @@ entries:
     status: available
   mempipe:
     status: available
+  mercari_inc:
+    status: available
   mercury:
     status: available
   messenger_read:
@@ -383,6 +387,8 @@ entries:
   onepassword:
     status: available
   onsa:
+    status: available
+  ontopo:
     status: available
   opendoor:
     status: available
@@ -473,6 +479,8 @@ entries:
   rescale:
     status: available
   revup:
+    status: available
+  robinhood_mcp:
     status: available
   royalbook:
     status: available
@@ -611,6 +619,8 @@ entries:
   typeform:
     status: available
   uber_courier:
+    status: available
+  uber_eats:
     status: available
   vercel:
     status: available

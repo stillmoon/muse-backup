@@ -1,6 +1,6 @@
 # 定时任务与 Hook 清单
 
-生成时间：2026-12-17（Asia/Shanghai）。
+生成时间：2026-12-18（Asia/Shanghai）。
 来源：`cron.list`、`hooks.list`。系统定时任务（is_system=true）由运行时管理，不可由本工具增删改。
 
 
@@ -37,6 +37,7 @@
 | memory-rules-15d-review | interval@360h | 是 | 否 | goal:memory-and-workspace-cleanup | workspace/goals/memory-and-workspace-cleanup/crons/hourly/memory-rules-15d-review__interval@360h.md |
 | muse-daily-backup | daily@03:00:00 | 是 | 否 | goal:muse-daily-backup-to-github | workspace/goals/muse-daily-backup-to-github/crons/daily/muse-daily-backup__daily@03:00:00.md |
 | profile-image | interval@168h | 是 | 是 | — | workspace/system-cron.d/hourly/profile-image__interval@168h.md |
+| tailremote-issue-141-check | daily@10:07:48 | 是 | 否 | goal:tailremote-issue-141 | workspace/goals/tailremote-issue-141/crons/daily/tailremote-issue-141-check__daily@10:07:48.md |
 
 注：时区：feed-pulse 系列为 `user_current`（跟随用户当前时区）；`muse-daily-backup` 为 Asia/Shanghai（定义文件写死）；其余未在 `cron.list` 返回中标明时区。
 
