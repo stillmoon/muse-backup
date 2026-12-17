@@ -529,3 +529,31 @@
   - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表进行中仍为 14 项、已完成仍为 20 项，无增减。
   - `cron.list` 相对昨日：由 30 项减至 29 项，一次性任务 `google-region-wed-check` 已执行完毕不再返回，无新增；`deterministic-doctor` 仍未返回。
   - `/tmp/muse-backup-excludes.txt` 不存在，本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`；其中 `*secret*` 规则使 `workspace/custom-skills/secret_safe_diagnostics/` 未进仓库（与此前一致）。
+
+## 2026-12-18
+
+- 提交 SHA：`92fde2f8d88850745fc1511116cae9780a837f5f`
+- 提交信息：`Backup 2026-12-18: Muse config, memory, goals, manifests`
+- 文件数：197（不含 run-log.md 本身；run-log.md 另行提交）
+- 分支：`main`
+- 核对：`git log -1` 与 `git ls-remote origin HEAD`、`refs/heads/main` 的 SHA 一致；`git push` 正常（671a32b..92fde2f）。本次提交 15 个文件，均为预期文本改动（AGENTS.md、MEMORY.md、config/skills.yaml、dreams/alignment derived 更新、memory/2026-12-17.md 与 2026-12-18.md 新增、4 份清单、custom-skills 更新、tailremote-issue-141 目标目录新增）；暂存区核对无二进制标记、无可疑凭证路径。
+- 跳过的大文件/二进制（按排除规则过滤，未进仓库；与昨日相同，无新增）：
+  - `workspace/user/files/Hyperdown_0_lesi.exe`（可执行文件）
+  - `workspace/user/files/combined_0_zu0w.mp4`（视频）
+  - `workspace/user/media_library/video/ce/ce05678a36abfeb485dcca487c4ee678c743ec1f1231287eaeeaad79b8678e2f.mp4`（视频）
+  - `workspace/user/files/1000042951_0_c4my.jpg`、`workspace/user/files/1000042961_0_1miy.jpg`、`workspace/user/files/1000043173_0_8rr3.jpg`、`workspace/user/files/1000043301_0_k20f.jpg`、`workspace/user/files/372f024b-2e48-4d47-b31f-43140ff851c9_0_38sy.jpg`、`workspace/user/files/9742f977-cd4f-41e1-af1e-834325745106_1_45s2.jpg`、`workspace/user/files/e3d01ac4-2b0e-4d0f-b853-6178772431c2_0_xxtx.jpg`（图片）
+  - `workspace/user/media_library/image/img_v3_0217r_0f52da4d-881d-4d49-95e0-4133a324e11g.jpg`、`workspace/user/media_library/image/image.png`、`workspace/user/media_library/image/image-218fd564.png`、`workspace/user/media_library/image/image-81497e27.png`、`workspace/user/media_library/image/1796645751582.png`、`workspace/user/media_library/image/image-4b4c278d.png`（图片）
+  - `workspace/your_files/github-backup-from-scratch/.src/validate/page-1.png`～`page-9.png`（截图）
+  - `workspace/your_files/github-backup-from-scratch/github-backup-from-scratch.pdf`（PDF）
+- 缺失路径（当时不存在，如实记录，与昨日相同）：
+  - `dreams/alignment/raw/`：当时不存在
+  - `~/side-chats/`：当时不存在
+  - `workspace/fire-candidates/`：当时不存在
+  - `workspace/google-ai-offer/`：当时不存在
+- 备注：
+  - `dreams/alignment/topics/`（3 个文件）不在任务白名单（仅 derived/、repair/，raw/ 若存在）内，未进仓库；是否加入白名单仍待 Moon 决定（2026-12-16、12-17 已问），未自行扩大。
+  - `hooks.list` 本次运行工具不可用，未能重新核对；上次核对（2026-11-28）返回为空。
+  - `feed.prompt_get` 本次运行工具不可用（调用报 Unknown tool，与此前多日相同），`feed-prompt.md` 未改动，内容仍为 2026-11-28 读到的原文。
+  - `user_goal.list` 返回空（与昨日一致）；`goals.md` 的 tracking 表进行中由 14 项增至 15 项（新增 `tailremote-issue-141`），已完成仍为 20 项。
+  - `cron.list` 相对昨日：由 29 项增至 30 项，新增 `tailremote-issue-141-check`（daily@10:07:48，goal:tailremote-issue-141），无移除。
+  - `/tmp/muse-backup-excludes.txt` 不存在，本次沿用持久副本 `~/workspace/muse-backup-excludes.txt`；其中 `*secret*` 规则使 `workspace/custom-skills/secret_safe_diagnostics/` 未进仓库（与此前一致）。
