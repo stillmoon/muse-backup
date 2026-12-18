@@ -46,6 +46,8 @@ entries:
     status: available
   basecamp:
     status: available
+  bayut:
+    status: available
   beehiiv:
     status: available
   boat_trips_club:
@@ -204,6 +206,8 @@ entries:
     status: available
   getmattered:
     status: available
+  gett_rides:
+    status: available
   ghl:
     status: available
   gift_genius:
@@ -294,6 +298,8 @@ entries:
     status: available
   jellypod:
     status: available
+  jinko:
+    status: available
   justpark:
     status: available
   kaizer:
@@ -362,12 +368,16 @@ entries:
     status: available
   meta_ads:
     status: connected
+  meta_ai:
+    status: available
   moneyforward_me:
     status: available
   movemate:
     status: available
   muse_mail:
     status: connected
+  myaster:
+    status: available
   myprotein:
     status: available
   myrealtrip_inc:
@@ -615,6 +625,8 @@ entries:
   trvlrr:
     status: available
   turkish_airlines:
+    status: available
+  turo:
     status: available
   typeform:
     status: available
